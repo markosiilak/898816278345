@@ -1,0 +1,15 @@
+<Project>
+  <!--
+    Backend code style is checked, not left to habit: the code used to mix braced and brace-less statements and unsorted
+    usings, and nothing flagged it. The SDK analyzers and the code-style rules run during build for every backend
+    project, the style itself lives in .editorconfig, and CI runs `dotnet format` in verify mode. No extra
+    package is used (StyleCop.Analyzers was rejected: .editorconfig already expresses those rules). A rule that
+    does not fit this codebase is switched off in .editorconfig with a comment saying why.
+  -->
+  <PropertyGroup>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <AnalysisMode>Recommended</AnalysisMode>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+  </PropertyGroup>
+</Project>

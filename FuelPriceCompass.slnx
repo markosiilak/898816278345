@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FuelPriceCompass.Api/FuelPriceCompass.Api.csproj" />
+    <Project Path="src/FuelPriceCompass.Shared/FuelPriceCompass.Shared.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/FuelPriceCompass.Tests/FuelPriceCompass.Tests.csproj" />
+  </Folder>
+</Solution>

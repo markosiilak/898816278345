@@ -1,0 +1,8 @@
+{
+  "name": "fuelpricecompass",
+  "private": true,
+  "description": "Starts the whole application for local development. See scripts/dev.sh.",
+  "scripts": {
+    "dev": "bash scripts/dev.sh"
+  }
+}
