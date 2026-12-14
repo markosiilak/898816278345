@@ -1,0 +1,117 @@
+// Global styles layered on top of Mantine. Mantine's base and component styles are imported in
+// main.tsx (@mantine/core/styles.css), so this file only holds the project-specific rules.
+// Every colour, duration and size here is a variable from lib/theme.ts (cssVariablesResolver),
+// so there are no literal values in this file.
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+@mixin reveal-transition {
+  transition:
+    opacity var(--fpc-reveal-duration) var(--fpc-reveal-easing),
+    transform var(--fpc-reveal-duration) var(--fpc-reveal-easing);
+}
+
+body {
+  background: var(--fpc-body-background);
+}
+
+// alexela.ee headings are navy; Mantine themes headings through this rule.
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--mantine-color-navy-6);
+}
+
+// Recharts renders focusable SVG nodes; the default focus ring clashes with the card look.
+.recharts-wrapper :focus {
+  outline: none;
+}
+
+// Entrance animation used by AnimatedReveal (carousel slides, filtered blocks).
+@keyframes fpc-reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--fpc-reveal-distance));
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.fpc-reveal {
+  animation: fpc-reveal-in var(--fpc-reveal-duration) var(--fpc-reveal-easing) both;
+
+  @include reduced-motion {
+    animation: none;
+  }
+}
+
+// Carousel indicators: gray dots that turn navy on the active slide.
+.mantine-Carousel-indicator {
+  width: var(--fpc-carousel-dot);
+  height: var(--fpc-carousel-dot);
+  border-radius: 50%;
+  background: var(--mantine-color-gray-4);
+
+  &[data-active] {
+    background: var(--mantine-color-navy-6);
+  }
+}
+
+// Blocks wrapped in RevealOnScroll fade in and rise once they scroll into view, then stay visible.
+.fpc-scroll-reveal {
+  opacity: 0;
+  transform: translateY(var(--fpc-reveal-distance));
+  @include reveal-transition;
+
+  &[data-visible='true'] {
+    opacity: 1;
+    transform: none;
+  }
+
+  @include reduced-motion {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+// The county map fades in once the choropleth is on screen, so the map never flashes empty.
+.fpc-county-map {
+  opacity: 0;
+  transform: translateY(var(--fpc-reveal-distance));
+  @include reveal-transition;
+
+  &[data-ready='true'] {
+    opacity: 1;
+    transform: none;
+  }
+
+  @include reduced-motion {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  // Hover lightens a county slightly. CSS only, so touch devices simply get no hover effect.
+  svg path[role='button']:hover {
+    filter: brightness(var(--fpc-map-hover-brightness));
+  }
+}
+
+.fpc-county-map svg path[role='button'][aria-pressed='true'] {
+  fill: var(--fpc-map-selected-fill);
+  stroke: var(--fpc-map-selected-stroke);
+  stroke-width: var(--fpc-map-selected-outline);
+  filter: drop-shadow(0 0 var(--fpc-map-glow-radius) var(--fpc-map-selected-glow))
+    brightness(var(--fpc-map-selected-brightness));
+}

@@ -1,0 +1,347 @@
+{
+  "app": {
+    "title": "Alexela Data Compass – fuel and electricity data analysis",
+    "description": "Pump price breakdown (product, excise, VAT, margin), price and demand forecasts and the electricity spot price for Alexela staff. Built on public data.",
+    "locale": "en_US",
+    "brand": "Data Compass"
+  },
+  "meta": {
+    "prices": {
+      "title": "Prices and forecast – Alexela Data Compass",
+      "description": "Pump price breakdown (product, excise, VAT, margin), a 4-week price forecast and the price signal."
+    },
+    "demand": {
+      "title": "Demand and counties – Alexela Data Compass",
+      "description": "Fuel sales in litres for the market and by county, a demand forecast and the county map."
+    },
+    "electricity": {
+      "title": "Electricity – Alexela Data Compass",
+      "description": "Monthly average electricity spot price in Estonia next to Alexela package offers."
+    },
+    "ml": {
+      "title": "Machine learning – ask about the models – Alexela Data Compass",
+      "description": "Ask about the forecast models: why the baseline is served, how accurate the model is and what the price signal means."
+    }
+  },
+  "nav": {
+    "overview": "Overview",
+    "prices": "Prices",
+    "demand": "Demand",
+    "electricity": "Electricity",
+    "ml": "Machine learning"
+  },
+  "header": {
+    "source": "Data source",
+    "menu": "Menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "language": "Language"
+  },
+  "footer": {
+    "note": "Alexela data compass — fuel and electricity analysis based on public data."
+  },
+  "sources": {
+    "oilBulletin": "EU Weekly Oil Bulletin",
+    "nymex": "NYMEX (Yahoo Finance API)",
+    "emta": "EMTA",
+    "alexela": "Alexela electricity packages and exchange prices",
+    "elering": "Elering (electricity exchange price)"
+  },
+  "common": {
+    "millionLitres": "mln l",
+    "vsLastWeek": "vs the previous week",
+    "vsLast12Months": "vs the previous 12 months",
+    "noData": "No data.",
+    "allWeeksLoaded": "All weeks loaded.",
+    "change": "Change",
+    "week": "Week",
+    "forecast": "Forecast",
+    "interval80": "80% interval"
+  },
+  "products": {
+    "Euro95": "Petrol 95",
+    "Euro98": "Petrol 98",
+    "Diesel": "Diesel",
+    "HeatingOil": "Heating oil",
+    "Lpg": "LPG"
+  },
+  "components": {
+    "productCost": "Product cost",
+    "productCostNymex": "Product cost (NYMEX)",
+    "productCostBrent": "Product cost (Brent)",
+    "excise": "Excise",
+    "vat": "VAT",
+    "vatLong": "VAT",
+    "spread": "Spread",
+    "spreadLong": "Spread (logistics, retail)",
+    "retail": "Retail price"
+  },
+  "counties": {
+    "Harjumaa": "Harju County",
+    "Hiiumaa": "Hiiu County",
+    "Ida-Virumaa": "Ida-Viru County",
+    "Järvamaa": "Järva County",
+    "Jõgevamaa": "Jõgeva County",
+    "Lääne-Virumaa": "Lääne-Viru County",
+    "Läänemaa": "Lääne County",
+    "Pärnumaa": "Pärnu County",
+    "Põlvamaa": "Põlva County",
+    "Raplamaa": "Rapla County",
+    "Saaremaa": "Saare County",
+    "Tartumaa": "Tartu County",
+    "Valgamaa": "Valga County",
+    "Viljandimaa": "Viljandi County",
+    "Võrumaa": "Võru County"
+  },
+  "states": {
+    "loadFailed": "Failed to load data",
+    "retry": "Try again"
+  },
+  "errors": {
+    "apiStatus": "API responded with status {{status}}",
+    "noDataPeriod": "No data for the selected period. Run POST /api/refresh in the API.",
+    "noSalesData": "Sales data has not been loaded yet. Run POST /api/refresh in the API.",
+    "forecastTooLittle": "Not enough data for a forecast — the model needs at least two years of weekly prices."
+  },
+  "home": {
+    "eyebrow": "Alexela · retail fuel prices",
+    "title": "What does one litre of fuel pay for?",
+    "subtitle": "The weekly retail price split into product cost, excise, VAT and the residual spread — based on public data (EU Weekly Oil Bulletin, NYMEX, ECB, Eurostat).",
+    "ctaPrices": "Open prices and decomposition",
+    "formulaShort": "price = (product cost €/l + excise + spread) × (1 + VAT)",
+    "latestWeek": "Latest week",
+    "rotates": "{{product}} · rotates every 3 seconds",
+    "viewBreakdown": "View breakdown →",
+    "components": "Components",
+    "componentsDesc": "{{product}} · latest week breakdown, €/l",
+    "dataStatus": "Data status",
+    "dataStatusDesc": "Audit trail of source loading",
+    "retailRows": "Price rows",
+    "brentQuotes": "Brent quotes",
+    "productQuotes": "Product price quotes",
+    "fxRates": "EUR/USD rate",
+    "demandRows": "Demand rows",
+    "salesRows": "Station sales rows",
+    "lastIngest": "Last load: {{source}} · {{when}}",
+    "failedSources": "Failed sources: {{sources}}",
+    "allSourcesOk": "The last load succeeded for all sources",
+    "staleSeries": "Data not updated recently: {{series}}",
+    "mapTitle": "County map",
+    "mapDesc": "Fuel sales by county, change over the last 12 months.",
+    "moreTitle": "Demand and electricity",
+    "demandTeaserDesc": "Fuel sales at Estonian stations, whole market",
+    "electricityTeaserDesc": "Alexela electricity packages and exchange price (Elering)",
+    "openPage": "See more →",
+    "priceTrend": "Price trend",
+    "priceTrendDesc": "Diesel retail price over the last 12 months, €/l",
+    "fullSeries": "Full time series →",
+    "trendA11y": "Price trend {{from}} to {{to}}, latest {{price}} euros per litre."
+  },
+  "prices": {
+    "title": "Prices and decomposition",
+    "subtitle": "The weekly retail price split into product cost, excise, VAT and the residual spread.",
+    "product": "Product",
+    "period": "Period",
+    "period6m": "6 months",
+    "period1y": "1 year",
+    "period2y": "2 years",
+    "retailPrice": "Retail price",
+    "change": "Change",
+    "formula": "Formula",
+    "formulaNote": "The four components sum exactly to the retail price.",
+    "breakdownOverTime": "Price breakdown over time",
+    "weeksCount": "{{count}} weeks, €/l",
+    "forecastTitle": "Forecast and price signal",
+    "forecastDesc": "Next 4 weeks, 80% interval and a signal on whether a price drop is likely",
+    "timelineTitle": "Price formation week by week",
+    "timelineDesc": "Newest first · loads 5 weeks at a time · {{count}} loaded"
+  },
+  "forecast": {
+    "wait": "Price drop likely",
+    "fillNow": "No drop forecast",
+    "naiveNote": "Using the naive forecast (last price): MAE {{naiveMae}} €/l, MAPE {{naiveMape}}%. The FastTree model lost (MAE {{mae}} €/l, MAPE {{mape}}%)",
+    "modelNote": "Model: {{model}} · MAE {{mae}} €/l (naive {{naiveMae}}) · MAPE {{mape}}% (naive {{naiveMape}}%)",
+    "backtestWeeks": "{{count}} weeks of walk-forward backtest",
+    "windows": "The model beat the naive forecast in {{won}} of {{total}} 52-week windows",
+    "modelNaive": "Naive last value",
+    "modelTree": "ML.NET FastTree (change model)",
+    "modelNoHistory": "Not enough data"
+  },
+  "rationale": {
+    "noData": "Not enough data for a forecast (at least two years of weekly prices needed).",
+    "naive": "For this product the model did not beat the naive forecast, so the price direction is not predicted. The current price is {{current}} €/l.",
+    "forecast": "The forecast for next week is {{expected}} €/l, the current price {{current}} €/l.",
+    "rise": "The model expects a price rise.",
+    "withinMargin": "The change stays within the model's typical error ({{margin}} €/l), so no reliable price drop is forecast.",
+    "noSaving": "The model expects a fall, but its earlier forecasts of the same size did not pay off.",
+    "implausible": "The forecast drop is more than three times the typical error ({{margin}} €/l), so the forecast is not trusted and no drop signal is given.",
+    "unconfirmed": "The forecast's 80% interval reaches the current price, so the drop is not certain.",
+    "fewCalls": "The backtest had only {{calls}} drop signals, so their track record is not reliable enough.",
+    "uncertain": "The forecast is uncertain: in the last {{weeks}} weeks of testing the model would have signalled a drop {{calls}} times, the price fell {{fell}} times and the average fall was {{savingPerLitre}} €/l."
+  },
+  "formula": {
+    "decomposition": "price = (product cost €/l + excise + spread: logistics + retail) × (1 + VAT)"
+  },
+  "demand": {
+    "title": "Demand",
+    "subtitle": "Retail fuel sales at Estonian filling stations in litres (Tax and Customs Board). Whole-market totals, not a single company or station.",
+    "petrol12m": "Petrol, 12 months",
+    "diesel12m": "Diesel, 12 months",
+    "share98": "Petrol 98 share",
+    "share98Desc": "Of petrol sales over the last 12 months, up to {{month}}",
+    "salesByMonth": "Sales by month",
+    "millionLitres": "Million litres",
+    "avgPumpPrice": "Average pump price in the same months",
+    "avgPumpPriceDesc": "€/l, EU Weekly Oil Bulletin",
+    "counties": "Counties",
+    "countiesDesc": "Last 12 months, million litres, change vs the previous 12 months",
+    "tabTable": "Table",
+    "tabMap": "Map",
+    "county": "County",
+    "petrol": "Petrol",
+    "diesel": "Diesel",
+    "forecastTitle": "Demand forecast",
+    "forecastDesc": "Litres sold per month, whole country, next 6 months",
+    "forecastLitres": "Litres",
+    "forecastNoHistory": "Not enough sales data for a forecast.",
+    "forecastTree": "ML model in use · MAPE {{mape}}% on the latest 12-month test",
+    "forecastNaive": "Naive forecast in use (same month last year) · MAPE {{mape}}% on the latest 12-month test; the model did not beat it",
+    "forecastWindows": "the model won {{won}} of {{total}} 12-month windows",
+    "forecastMonth": "Month"
+  },
+  "electricity": {
+    "title": "Electricity: packages and exchange price",
+    "unit": "c/kWh incl. VAT",
+    "subtitle": "Alexela electricity packages and the Estonian exchange price. Package prices include VAT; the exchange price is shown without VAT, in c/kWh.",
+    "snapshot": "Package prices as of {{date}}, collected by hand from the Alexela page. Exchange price: Elering, updated daily.",
+    "latestMonth": "Latest month average",
+    "latestMonthDesc": "{{month}} · Nord Pool EE, c/kWh excl. VAT",
+    "avg12m": "12-month average",
+    "avg12mDesc": "Mean of the last 12 monthly averages, c/kWh excl. VAT",
+    "noMarketData": "No exchange price data yet. Run POST /api/refresh in the API.",
+    "cheapestFixed": "Lowest fixed day price",
+    "cheapestFixedDesc": "{{name}} · {{fee}} € monthly fee",
+    "marketChart": "Exchange price by month",
+    "marketChartDesc": "Nord Pool EE daily-price monthly averages (Elering), c/kWh excl. VAT",
+    "marketUnit": "c/kWh excl. VAT",
+    "series": {
+      "average": "Average"
+    },
+    "packagesTitle": "Electricity packages",
+    "packagesDesc": "Prices in c/kWh incl. VAT, monthly fee in €. Full details are on the Alexela page.",
+    "kind": {
+      "fixed": "Fixed price",
+      "exchange": "Exchange price + margin",
+      "capped": "Fixed volume"
+    },
+    "dayPrice": "Day price",
+    "nightPrice": "Night price",
+    "marginal": "Margin",
+    "baseRate": "Base rate",
+    "monthlyFee": "Monthly fee",
+    "includedKwh": "Volume included",
+    "overPrice": "Price above volume",
+    "details": "See on the Alexela page →",
+    "names": {
+      "fixedTerm": "Fixed-term price",
+      "fixedFlex": "Flexible fixed",
+      "fixedPrice": "Fixed-price electricity",
+      "chooseYourself": "Choose yourself",
+      "standby": "Standby",
+      "virtual": "Virtual battery 3 kWh",
+      "homeExchange": "Alexela Home package",
+      "exchange": "Exchange-price electricity",
+      "capped": "Fixed volume 200 kWh"
+    },
+    "note": "Package prices are Alexela public prices including the Elektrilevi network service. Network charges and prices may change."
+  },
+  "map": {
+    "title": "Could not load the map",
+    "dataMissing": "County boundaries could not be loaded (public/estonia-counties.geojson). County figures are in the table.",
+    "hint": "Change vs the previous 12 months. Click a county to see its figures.",
+    "legend": "{{label}}, change over 12 months"
+  },
+  "notFound": {
+    "title": "This page does not exist",
+    "text": "Check the address or go back to the overview.",
+    "cta": "To the overview"
+  },
+  "feedback": {
+    "question": "Was this signal helpful?",
+    "helpful": "Yes",
+    "notHelpful": "No",
+    "thanks": "Thanks for your feedback!",
+    "failed": "Feedback was not saved. Please try again later."
+  },
+  "ml": {
+    "title": "Machine learning",
+    "subtitle": "Ask about prices, sales, electricity and the forecast models. The suggestion buttons answer from the models' backtest results; a typed question is looked up by Gemini in the application's data.",
+    "askTitle": "Ask about a model",
+    "askDesc": "Type a question or pick one below. You can choose the product separately.",
+    "placeholder": "E.g. how much diesel was sold in Tartu county?",
+    "ask": "Ask",
+    "product": "Product",
+    "notUnderstood": "I did not recognise that question. Try keywords like why, accuracy, windows, forecast, signal, demand or how, or pick a question below.",
+    "openPage": "Open the detailed data",
+    "basis": "The answer is built by rules from the model's latest backtest numbers, not by a language model.",
+    "suggestions": {
+      "why": "Why is the baseline served?",
+      "accuracy": "How accurate is the model?",
+      "windows": "How many test windows did it win?",
+      "forecast": "What is the price forecast?",
+      "signal": "What does the price signal say?",
+      "demand": "What is the demand forecast?",
+      "method": "How does the model work?"
+    },
+    "keywords": {
+      "why": "why,reason,baseline,naive,served,chosen",
+      "accuracy": "accuracy,accurate,mape,mae,error",
+      "windows": "window,windows,win,won,wins,backtest,walk-forward",
+      "forecast": "forecast,predict,price,week,future,next",
+      "signal": "signal,advice,wait,drop,rise,price signal",
+      "demand": "demand,sales,litres,liters,consumption",
+      "method": "how,works,method,model,input,data,fasttree,ml"
+    },
+    "productKeywords": {
+      "Euro95": "petrol,gasoline,95,euro95",
+      "Diesel": "diesel",
+      "HeatingOil": "heating oil,heating",
+      "Lpg": "lpg,gas"
+    },
+    "answers": {
+      "unavailable": "{{product}}: there is no data for this question right now.",
+      "whyNoHistory": "{{product}}: the history is too short for the model, so no forecast is made.",
+      "whyTree": "{{product}}: the tree model (ML.NET FastTree) is served. It beat the naive baseline in {{won}} of {{total}} windows and in the latest one; MAPE {{mape}} versus {{naiveMape}}.",
+      "whyNaive": "{{product}}: the naive baseline (last value) is served. The tree model must win the latest test window and most earlier ones, but it won only {{won}} / {{total}} (MAPE {{mape}} versus the baseline's {{naiveMape}}), so it is not trusted.",
+      "accuracy": "{{product}}: the model's MAPE is {{mape}} (naive baseline {{naiveMape}}) and MAE {{mae}} €/l (naive {{naiveMae}} €/l). The test covers {{weeks}} weeks.",
+      "windows": "{{product}}: the model beat the naive baseline in {{won}} / {{total}} test windows. It is served only if it wins the latest window and most earlier ones.",
+      "forecastTree": "{{product}}: the forecast for the week of {{firstWeek}} is {{first}} €/l and for {{lastWeek}} {{last}} €/l (80% interval {{lower}}–{{upper}} €/l).",
+      "forecastNaive": "{{product}}: the naive forecast is served, so no price direction is predicted. For the week of {{firstWeek}} it is {{first}} €/l and for {{lastWeek}} {{last}} €/l (80% interval {{lower}}–{{upper}} €/l).",
+      "signalWait": "{{product}}: a price drop is likely. The current price is {{current}} €/l and {{expected}} €/l is expected in two weeks.",
+      "signalNone": "{{product}}: no drop is forecast. The current price is {{current}} €/l and {{expected}} €/l is expected in two weeks. The reason is on the Prices page.",
+      "demandUnavailable": "{{product}}: there is no demand forecast for this product. Demand is forecast for petrol 95 and diesel.",
+      "demandTree": "{{product}}: the demand forecast serves the tree model (won {{won}} / {{total}} windows, MAPE {{mape}} versus {{naiveMape}}). Next month's sales are about {{litres}} million litres.",
+      "demandNaive": "{{product}}: the demand forecast serves the same-month-last-year baseline because the tree model did not win (won {{won}} / {{total}} windows, MAPE {{mape}} versus the baseline's {{naiveMape}}). Next month's sales are about {{litres}} million litres.",
+      "method": "The models predict a change, not a level, and the inputs are changes too. A walk-forward test chooses the model: the tree model (ML.NET FastTree) is served only if it wins the latest window and most earlier ones, otherwise the naive baseline is served. The price signal comes from one rule that also produces its explanation."
+    },
+    "basisAi": "The answer was written by Google Gemini from the application's data (prices, sales, electricity, forecasts). Check important numbers on the data pages.",
+    "privacyHint": "If Gemini is switched on on the server, a typed question and the data Gemini asks the application for (prices, sales, electricity price, forecasts) are sent to Google. Feedback and comments are not sent. Do not type personal data. The suggestion buttons answer without Google.",
+    "modelFailed": "Gemini did not answer and the keywords did not match the question either. Try again later or pick a question below.",
+    "rateLimited": "Too many questions at once. Wait a minute and try again. The suggestion buttons work meanwhile."
+  },
+  "carousel": {
+    "goTo": "Go to slide {{n}}",
+    "slides": "Slides",
+    "slide": "Slide",
+    "position": "Slide {{n}} of {{total}}"
+  },
+  "ingestSources": {
+    "brent-daily": "Brent quotes",
+    "ecb-eurusd": "EUR/USD rate (ECB)",
+    "elering-nps": "Elering (electricity spot price)",
+    "emta-sales": "EMTA sales data",
+    "eu-oil-bulletin": "EU Weekly Oil Bulletin",
+    "eurostat-demand": "Eurostat demand",
+    "yahoo-products": "NYMEX product prices"
+  }
+}

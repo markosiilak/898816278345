@@ -1,0 +1,347 @@
+{
+  "app": {
+    "title": "Alexela andmetekompass – kütuse- ja elektriandmete analüüs",
+    "description": "Kütuse jaemüügihinna jaotus (toode, aktsiis, käibemaks, marginaal), hinna- ja nõudlusprognoos ning elektri börsihind Alexela töötajatele. Avalikel andmetel.",
+    "locale": "et_EE",
+    "brand": "Andmetekompass"
+  },
+  "meta": {
+    "prices": {
+      "title": "Hinnad ja prognoos – Alexela andmetekompass",
+      "description": "Kütuse jaemüügihinna jaotus (toode, aktsiis, käibemaks, marginaal), 4 nädala hinnaprognoos ja hinnasignaal."
+    },
+    "demand": {
+      "title": "Nõudlus ja maakonnad – Alexela andmetekompass",
+      "description": "Kütuse müük liitrites turul ja maakonniti, nõudluse prognoos ja maakondade kaart."
+    },
+    "electricity": {
+      "title": "Elekter – Alexela andmetekompass",
+      "description": "Elektri börsihinna kuukeskmised Eestis ja Alexela elektripakettide võrdlus."
+    },
+    "ml": {
+      "title": "Masinõpe – küsi mudelite kohta – Alexela andmetekompass",
+      "description": "Küsi prognoosimudelite kohta: miks on kasutusel baseline, kui täpne mudel on ja mida hinnasignaal tähendab."
+    }
+  },
+  "nav": {
+    "overview": "Ülevaade",
+    "prices": "Hinnad",
+    "demand": "Nõudlus",
+    "electricity": "Elekter",
+    "ml": "Masinõpe"
+  },
+  "header": {
+    "source": "Andmeallikas",
+    "menu": "Menüü",
+    "openMenu": "Ava menüü",
+    "closeMenu": "Sulge menüü",
+    "language": "Keel"
+  },
+  "footer": {
+    "note": "Alexela andmetekompass — kütuse- ja elektriandmete analüüs avalike andmete põhjal."
+  },
+  "sources": {
+    "oilBulletin": "EU Weekly Oil Bulletin",
+    "nymex": "NYMEX (Yahoo Finance API)",
+    "emta": "EMTA",
+    "alexela": "Alexela elektripaketid ja börsihinnad",
+    "elering": "Elering (elektri börsihind)"
+  },
+  "common": {
+    "millionLitres": "mln l",
+    "vsLastWeek": "võrreldes eelmise nädalaga",
+    "vsLast12Months": "võrreldes eelmise 12 kuuga",
+    "noData": "Andmed puuduvad.",
+    "allWeeksLoaded": "Kõik nädalad on laetud.",
+    "change": "Muutus",
+    "week": "Nädal",
+    "forecast": "Prognoos",
+    "interval80": "80% vahemik"
+  },
+  "products": {
+    "Euro95": "Bensiin 95",
+    "Euro98": "Bensiin 98",
+    "Diesel": "Diisel",
+    "HeatingOil": "Kütteõli",
+    "Lpg": "LPG"
+  },
+  "components": {
+    "productCost": "Tootehind",
+    "productCostNymex": "Tootehind (NYMEX)",
+    "productCostBrent": "Tootehind (Brent)",
+    "excise": "Aktsiis",
+    "vat": "KM",
+    "vatLong": "Käibemaks",
+    "spread": "Vahe",
+    "spreadLong": "Vahe (logistika, jaemüük)",
+    "retail": "Jaemüügihind"
+  },
+  "counties": {
+    "Harjumaa": "Harjumaa",
+    "Hiiumaa": "Hiiumaa",
+    "Ida-Virumaa": "Ida-Virumaa",
+    "Järvamaa": "Järvamaa",
+    "Jõgevamaa": "Jõgevamaa",
+    "Lääne-Virumaa": "Lääne-Virumaa",
+    "Läänemaa": "Läänemaa",
+    "Pärnumaa": "Pärnumaa",
+    "Põlvamaa": "Põlvamaa",
+    "Raplamaa": "Raplamaa",
+    "Saaremaa": "Saaremaa",
+    "Tartumaa": "Tartumaa",
+    "Valgamaa": "Valgamaa",
+    "Viljandimaa": "Viljandi maakond",
+    "Võrumaa": "Võrumaa"
+  },
+  "states": {
+    "loadFailed": "Andmete laadimine ebaõnnestus",
+    "retry": "Proovi uuesti"
+  },
+  "errors": {
+    "apiStatus": "API vastas staatusega {{status}}",
+    "noDataPeriod": "Valitud perioodil andmed puuduvad. Käivita API-s POST /api/refresh.",
+    "noSalesData": "Müügiandmeid pole veel laetud. Käivita API-s POST /api/refresh.",
+    "forecastTooLittle": "Prognoosiks on andmeid liiga vähe — mudel vajab vähemalt kaks aastat nädalaseid hindu."
+  },
+  "home": {
+    "eyebrow": "Alexela · kütuse jaemüügihinnad",
+    "title": "Milleks kulub üks liiter kütust?",
+    "subtitle": "Nädalane jaemüügihind jaotatuna tootehinnaks, aktsiisiks, käibemaksuks ja jääkvaheks — avalikel andmetel (EU Weekly Oil Bulletin, NYMEX, ECB, Eurostat).",
+    "ctaPrices": "Ava hinnad ja dekompositsioon",
+    "formulaShort": "hind = (tootehind €/l + aktsiis + vahe) × (1 + KM)",
+    "latestWeek": "Viimane nädal",
+    "rotates": "{{product}} · vaheldub 3 sekundi tagant",
+    "viewBreakdown": "Vaata jaotust →",
+    "components": "Komponendid",
+    "componentsDesc": "{{product}} · viimase nädala jaotus, €/l",
+    "dataStatus": "Andmete seis",
+    "dataStatusDesc": "Allikate laadimise auditijälg",
+    "retailRows": "Hinnaridu",
+    "brentQuotes": "Brenti noteeringud",
+    "productQuotes": "Tootehinna noteeringud",
+    "fxRates": "EUR/USD kurss",
+    "demandRows": "Nõudluse read",
+    "salesRows": "Tanklate müügi read",
+    "lastIngest": "Viimane laadimine: {{source}} · {{when}}",
+    "failedSources": "Ebaõnnestunud allikad: {{sources}}",
+    "allSourcesOk": "Kõigi allikate viimane laadimine õnnestus",
+    "staleSeries": "Andmed ei ole hiljuti uuenenud: {{series}}",
+    "mapTitle": "Maakondade kaart",
+    "mapDesc": "Kütuse müük maakonniti, viimase 12 kuu muutus.",
+    "moreTitle": "Nõudlus ja elekter",
+    "demandTeaserDesc": "Tanklate müük Eestis, kogu turu summa",
+    "electricityTeaserDesc": "Alexela elektripaketid ja börsihind (Elering)",
+    "openPage": "Vaata lisaks →",
+    "priceTrend": "Hinnatrend",
+    "priceTrendDesc": "Diisli jaemüügihind viimase 12 kuu jooksul, €/l",
+    "fullSeries": "Kogu aegrida →",
+    "trendA11y": "Hinnatrend {{from}} kuni {{to}}, viimane {{price}} eurot liitri kohta."
+  },
+  "prices": {
+    "title": "Hinnad ja dekompositsioon",
+    "subtitle": "Nädalane jaemüügihind jaotatuna tootehinnaks, aktsiisiks, käibemaksuks ja jääkvaheks.",
+    "product": "Toode",
+    "period": "Periood",
+    "period6m": "6 kuud",
+    "period1y": "1 aasta",
+    "period2y": "2 aastat",
+    "retailPrice": "Jaemüügihind",
+    "change": "Muutus",
+    "formula": "Valem",
+    "formulaNote": "Nelja komponendi summa annab täpselt jaemüügihinna.",
+    "breakdownOverTime": "Hinna jaotus ajas",
+    "weeksCount": "{{count}} nädalat, €/l",
+    "forecastTitle": "Prognoos ja hinnasignaal",
+    "forecastDesc": "Järgmised 4 nädalat, 80% vahemik ja signaal, kas hinnalangust tasub oodata",
+    "timelineTitle": "Hinna kujunemine nädalate kaupa",
+    "timelineDesc": "Uusimad ees · laeb 5 nädalat korraga · {{count}} laetud"
+  },
+  "forecast": {
+    "wait": "Hinnalangus tõenäoline",
+    "fillNow": "Langust ei prognoosita",
+    "naiveNote": "Kasutusel naiivne prognoos (viimane hind): MAE {{naiveMae}} €/l, MAPE {{naiveMape}}%. FastTree mudel jäi alla (MAE {{mae}} €/l, MAPE {{mape}}%)",
+    "modelNote": "Mudel: {{model}} · MAE {{mae}} €/l (naiivne {{naiveMae}}) · MAPE {{mape}}% (naiivne {{naiveMape}}%)",
+    "backtestWeeks": "{{count}} nädalat walk-forward backtestis",
+    "windows": "Mudel võitis naiivset {{won}} / {{total}} 52-nädalasest aknast",
+    "modelNaive": "Naiivne viimane väärtus",
+    "modelTree": "ML.NET FastTree (muutuse-mudel)",
+    "modelNoHistory": "Andmeid ei ole piisavalt"
+  },
+  "rationale": {
+    "noData": "Andmeid on prognoosiks liiga vähe (vaja vähemalt kaks aastat nädalaseid hindu).",
+    "naive": "Selle toote puhul ei ületanud mudel naiivset prognoosi, seega hinna suunda ei ennustata. Praegune hind on {{current}} €/l.",
+    "forecast": "Prognoos järgmiseks nädalaks on {{expected}} €/l, praegune hind {{current}} €/l.",
+    "rise": "Mudel ootab hinnatõusu.",
+    "withinMargin": "Muutus jääb mudeli tüüpilise vea ({{margin}} €/l) piiresse, seega usaldusväärset hinnalangust ei prognoosita.",
+    "noSaving": "Mudel ootab langust, kuid tema varasemad sama suured langusprognoosid pole end õigustanud.",
+    "implausible": "Mudeli ennustatud langus ületab tüüpilise vea ({{margin}} €/l) rohkem kui kolm korda, seega prognoosi ei usaldata ja langussignaali ei anna.",
+    "unconfirmed": "Prognoosi 80% vahemik ulatub praeguse hinnani, seega langus ei ole kindel.",
+    "fewCalls": "Backtestis oli langussignaale vaid {{calls}} korda, seega nende täpsuse hinnang ei ole piisavalt kindel.",
+    "uncertain": "Prognoos on ebakindel: viimase {{weeks}} nädala testis oleks mudel andnud langussignaali {{calls}} korda, hind langes {{fell}} korral ja keskmine hinnalangus oli {{savingPerLitre}} €/l."
+  },
+  "formula": {
+    "decomposition": "hind = (tootehind €/l + aktsiis + vahe: logistika + jaemüük) × (1 + KM)"
+  },
+  "demand": {
+    "title": "Nõudlus",
+    "subtitle": "Kütuse jaemüük Eesti tanklates liitrites (Maksu- ja Tolliamet). Kogu turu summa, mitte ühe ettevõtte ega tankla andmed.",
+    "petrol12m": "Bensiin, 12 kuud",
+    "diesel12m": "Diisel, 12 kuud",
+    "share98": "Bensiin 98 osakaal",
+    "share98Desc": "Bensiinimüügist viimase 12 kuu jooksul, kuni {{month}}",
+    "salesByMonth": "Müük kuude kaupa",
+    "millionLitres": "Miljonit liitrit",
+    "avgPumpPrice": "Keskmine pumbahind samadel kuudel",
+    "avgPumpPriceDesc": "€/l, EU Weekly Oil Bulletin",
+    "counties": "Maakonnad",
+    "countiesDesc": "Viimased 12 kuud, miljonit liitrit, muutus eelmise 12 kuuga",
+    "tabTable": "Tabel",
+    "tabMap": "Kaart",
+    "county": "Maakond",
+    "petrol": "Bensiin",
+    "diesel": "Diisel",
+    "forecastTitle": "Nõudluse prognoos",
+    "forecastDesc": "Müüdud liitrid kuus, kogu riik, järgmised 6 kuud",
+    "forecastLitres": "Liitrid",
+    "forecastNoHistory": "Prognoosiks on müügiandmeid liiga vähe.",
+    "forecastTree": "Kasutusel ML-mudel · MAPE {{mape}}% viimases 12-kuu testis",
+    "forecastNaive": "Kasutusel naiivne prognoos (sama kuu eelmisel aastal) · MAPE {{mape}}% viimases 12-kuu testis, mudel ei ületanud seda",
+    "forecastWindows": "mudel võitis {{won}} / {{total}} 12-kuu aknast",
+    "forecastMonth": "Kuu"
+  },
+  "electricity": {
+    "title": "Elekter: paketid ja börsihind",
+    "unit": "s/kWh KM-ga",
+    "subtitle": "Alexela elektripaketid ja Eesti börsihind. Pakettide hinnad on käibemaksuga, börsihind ilma käibemaksuta, s/kWh.",
+    "snapshot": "Pakettide hinnad seisuga {{date}}, käsitsi Alexela lehelt. Börsihind: Elering, uuendatakse igapäevaselt.",
+    "latestMonth": "Viimane kuu keskmine",
+    "latestMonthDesc": "{{month}} · Nord Pool EE, s/kWh ilma KM-ta",
+    "avg12m": "Keskmine 12 kuuga",
+    "avg12mDesc": "Viimase 12 kuu kuukeskmiste keskmine, s/kWh ilma KM-ta",
+    "noMarketData": "Börsihinna andmed puuduvad. Käivita API-s POST /api/refresh.",
+    "cheapestFixed": "Odavaim fikseeritud päevahind",
+    "cheapestFixedDesc": "{{name}} · {{fee}} € kuutasu",
+    "marketChart": "Börsihind kuude kaupa",
+    "marketChartDesc": "Nord Pooli EE päevahinna kuukeskmised (Elering), s/kWh ilma KM-ta",
+    "marketUnit": "s/kWh ilma KM-ta",
+    "series": {
+      "average": "Keskmine"
+    },
+    "packagesTitle": "Elektripaketid",
+    "packagesDesc": "Hinnad s/kWh KM-ga, kuutasu €. Iga paketi detailid on Alexela lehel.",
+    "kind": {
+      "fixed": "Fikseeritud hind",
+      "exchange": "Börsihind + marginaal",
+      "capped": "Kindel maht"
+    },
+    "dayPrice": "Päeva hind",
+    "nightPrice": "Öö hind",
+    "marginal": "Marginaal",
+    "baseRate": "Baashind",
+    "monthlyFee": "Kuutasu",
+    "includedKwh": "Maht kuutasu eest",
+    "overPrice": "Mahtu ületav hind",
+    "details": "Vaata Alexela lehel →",
+    "names": {
+      "fixedTerm": "Tähtajaline fikseeritud hind",
+      "fixedFlex": "Paindlik fiks",
+      "fixedPrice": "Fikseeritud hinnaga elekter",
+      "chooseYourself": "Vali ise",
+      "standby": "Pingevaba",
+      "virtual": "Virtuaalaku 3 kWh",
+      "homeExchange": "Alexela Kodupakett elekter",
+      "exchange": "Börsihinnaga elekter",
+      "capped": "Kindel maht 200 kWh"
+    },
+    "note": "Pakettide hinnad on Alexela avalikud hinnad koos ühisarve Elektrilevi võrguteenusega. Võrgutasu ja hinnad võivad muutuda."
+  },
+  "map": {
+    "title": "Kaarti ei saanud laadida",
+    "dataMissing": "Maakondade piire ei õnnestunud laadida (public/estonia-counties.geojson). Maakondade numbrid on tabelis.",
+    "hint": "Muutus eelmise 12 kuuga. Klõps näitab maakonna numbreid.",
+    "legend": "{{label}}, muutus 12 kuuga"
+  },
+  "notFound": {
+    "title": "Seda lehte ei ole olemas",
+    "text": "Kontrolli aadressi või mine tagasi ülevaatele.",
+    "cta": "Ülevaatele"
+  },
+  "feedback": {
+    "question": "Kas see signaal oli abiks?",
+    "helpful": "Jah",
+    "notHelpful": "Ei",
+    "thanks": "Aitäh tagasiside eest!",
+    "failed": "Tagasiside ei salvestunud. Proovi hiljem uuesti."
+  },
+  "ml": {
+    "title": "Masinõpe",
+    "subtitle": "Küsi hindade, müügi, elektri ja prognoosimudelite kohta. Soovitusnupud vastavad mudelite backtesti tulemustega, kirjutatud küsimust otsib Gemini rakenduse andmetest.",
+    "askTitle": "Küsi mudeli kohta",
+    "askDesc": "Kirjuta küsimus või vali üks allolevatest. Toote saad valida eraldi.",
+    "placeholder": "Nt kui palju müüdi diislit Tartumaal?",
+    "ask": "Küsi",
+    "product": "Toode",
+    "notUnderstood": "Seda küsimust ma ei tuvastanud. Proovi märksõnu nagu miks, täpsus, aknad, prognoos, signaal, nõudlus või kuidas, või vali küsimus allpool.",
+    "openPage": "Ava täpsemad andmed",
+    "basis": "Vastus on koostatud reeglite põhjal mudeli viimastest backtesti numbritest, mitte keelemudelist.",
+    "suggestions": {
+      "why": "Miks on kasutusel baseline?",
+      "accuracy": "Kui täpne mudel on?",
+      "windows": "Mitu testiakent mudel võitis?",
+      "forecast": "Mis on hinnaprognoos?",
+      "signal": "Mida hinnasignaal ütleb?",
+      "demand": "Mis on nõudluse prognoos?",
+      "method": "Kuidas mudel töötab?"
+    },
+    "keywords": {
+      "why": "miks,põhjus,baseline,naiivne,kasutusel,valitud",
+      "accuracy": "täpsus,täpne,mape,mae,viga,vead",
+      "windows": "aken,aknad,akent,võit,võidab,võitis,backtest,walk-forward",
+      "forecast": "prognoos,ennusta,hind,nädal,tulevik,järgmine",
+      "signal": "signaal,soovitus,oota,langus,tõus,hinnasignaal",
+      "demand": "nõudlus,müük,liitr,tarbimine",
+      "method": "kuidas,töötab,meetod,mudel,sisend,andmed,fasttree,ml"
+    },
+    "productKeywords": {
+      "Euro95": "bensiin,95,euro95",
+      "Diesel": "diisel,diisl,diesel",
+      "HeatingOil": "kütteõli,kütteõl,heating",
+      "Lpg": "lpg,gaas"
+    },
+    "answers": {
+      "unavailable": "{{product}}: andmeid selle küsimuse jaoks praegu ei ole.",
+      "whyNoHistory": "{{product}}: ajalugu on mudeli jaoks liiga lühike, seega prognoosi ei tehta.",
+      "whyTree": "{{product}}: kasutusel on puumudel (ML.NET FastTree). Ta võitis naiivset baseline'i {{won}} aknast {{total}}-st ja viimases aknas; MAPE {{mape}} versus {{naiveMape}}.",
+      "whyNaive": "{{product}}: kasutusel on naiivne baseline (viimane väärtus). Puumudel peab võitma viimase testiakna ja enamiku varasematest, aga võitis neist ainult {{won}} / {{total}} (MAPE {{mape}} versus baseline'i {{naiveMape}}), seega teda ei usaldata.",
+      "accuracy": "{{product}}: mudeli MAPE on {{mape}} (naiivne baseline {{naiveMape}}) ja MAE {{mae}} €/l (naiivne {{naiveMae}} €/l). Test hõlmab {{weeks}} nädalat.",
+      "windows": "{{product}}: mudel võitis naiivset baseline'i {{won}} / {{total}} testiaknast. Kasutusele läheb ta ainult siis, kui võidab viimase akna ja enamiku varasematest.",
+      "forecastTree": "{{product}}: prognoos nädalaks {{firstWeek}} on {{first}} €/l ja nädalaks {{lastWeek}} {{last}} €/l (80% vahemik {{lower}}–{{upper}} €/l).",
+      "forecastNaive": "{{product}}: kasutusel on naiivne prognoos, seega hinna suunda ei ennustata. Nädalaks {{firstWeek}} on prognoos {{first}} €/l ja nädalaks {{lastWeek}} {{last}} €/l (80% vahemik {{lower}}–{{upper}} €/l).",
+      "signalWait": "{{product}}: hinnalangus on tõenäoline. Praegune hind on {{current}} €/l, kahe nädala pärast oodatakse {{expected}} €/l.",
+      "signalNone": "{{product}}: langust ei prognoosita. Praegune hind on {{current}} €/l, kahe nädala pärast oodatakse {{expected}} €/l. Põhjuse leiad lehelt Hinnad.",
+      "demandUnavailable": "{{product}}: nõudluse prognoosi sellele tootele ei ole. Nõudlust prognoositakse bensiin 95 ja diisli kohta.",
+      "demandTree": "{{product}}: nõudluse prognoosis on kasutusel puumudel (võitis {{won}} / {{total}} aknast, MAPE {{mape}} versus {{naiveMape}}). Järgmise kuu müük on umbes {{litres}} mln l.",
+      "demandNaive": "{{product}}: nõudluse prognoosis on kasutusel sama kuu eelmise aasta baseline, sest puumudel ei võitnud (võitis {{won}} / {{total}} aknast, MAPE {{mape}} versus baseline'i {{naiveMape}}). Järgmise kuu müük on umbes {{litres}} mln l.",
+      "method": "Mudelid ennustavad muutust, mitte taset, ja ka sisendid on muutused. Mudeli valib walk-forward test: puumudel (ML.NET FastTree) läheb kasutusele ainult siis, kui ta võidab viimase akna ja enamiku varasematest, muidu kasutatakse naiivset baseline'i. Hinnasignaali annab üks reegel, mis annab ka selgituse."
+    },
+    "basisAi": "Vastuse koostas Google Gemini rakenduse andmete põhjal (hinnad, müük, elekter, prognoosid). Kontrolli olulisi numbreid andmelehtedelt.",
+    "privacyHint": "Kui Gemini on serveris sisse lülitatud, saadetakse kirjutatud küsimus ja andmed, mida Gemini rakendusest küsib (hinnad, müük, elektri hind, prognoosid), Google'ile. Tagasisidet ja kommentaare ei saadeta. Ära kirjuta isikuandmeid. Soovitusnupud vastavad ilma Google'ita.",
+    "modelFailed": "Gemini ei vastanud ja küsimust ei tuvastatud ka märksõnadega. Proovi hiljem või vali küsimus allpool.",
+    "rateLimited": "Küsimusi tuli korraga liiga palju. Oota minut ja proovi uuesti. Soovitusnupud töötavad ka praegu."
+  },
+  "carousel": {
+    "goTo": "Ava slaid {{n}}",
+    "slides": "Slaidid",
+    "slide": "Slaid",
+    "position": "Slaid {{n}} / {{total}}"
+  },
+  "ingestSources": {
+    "brent-daily": "Brenti noteering",
+    "ecb-eurusd": "EUR/USD kurss (EKP)",
+    "elering-nps": "Elering (elektri börsihind)",
+    "emta-sales": "EMTA müügiandmed",
+    "eu-oil-bulletin": "EU Weekly Oil Bulletin",
+    "eurostat-demand": "Eurostat nõudlus",
+    "yahoo-products": "NYMEX tootehinnad"
+  }
+}
