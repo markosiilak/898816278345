@@ -6,7 +6,7 @@ namespace FuelPriceCompass.Api.Services;
 //
 // The thresholds are decided where the forecast is built (4 of 6 windows for prices, 2 of 3 for demand); the
 // rule itself is here so the two forecasts cannot drift apart. Changing it changes what readers see, so it needs
-// measured results and an update of README.md and explanation.md (AGENTS.md, rule 5).
+// measured results and an update of README.md and readme-arendus.md (AGENTS.md, rule 5).
 public static class ModelSelection
 {
     // latestWindowWon: the model's error is below the baseline's on the newest window.
