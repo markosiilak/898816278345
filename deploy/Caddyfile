@@ -1,0 +1,48 @@
+# Reverse proxy and access gate for the zone.ee VPS.
+#
+# Why Caddy: TLS certificates are issued and renewed automatically, and HTTP Basic Auth is a
+# one-line directive - the homework requires the app to be reachable only by the reviewers.
+#
+# Setup:
+#   1) Replace the domain with the one whose A record points at the VPS.
+#   2) Generate the password hash:  caddy hash-password --plaintext 'valitud-parool'
+#   3) Send the username/password to the reviewers separately, never via the repository.
+
+fuelpricecompass.example.ee {
+	encode zstd gzip
+
+	# Basic Auth guards both the UI and the API, because the API is proxied under the same domain.
+	basic_auth {
+		hindaja $2a$14$REPLACE_WITH_BCRYPT_HASH
+	}
+
+	header {
+		# The app must not be indexed while it is still a private evaluation build.
+		X-Robots-Tag "noindex, nofollow"
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+
+	# Most specific route first: API calls go to Kestrel, which only listens on localhost
+	# (see ASPNETCORE_URLS in the systemd unit), so it is never exposed directly.
+	handle /api/* {
+		reverse_proxy 127.0.0.1:5000
+	}
+
+	# Health probe and the OpenAPI description are served by Kestrel too; without these routes they
+	# would fall through to the static bundle and return index.html.
+	handle /healthz {
+		reverse_proxy 127.0.0.1:5000
+	}
+	handle /openapi/* {
+		reverse_proxy 127.0.0.1:5000
+	}
+
+	# Everything else is the static React (Vite) bundle. try_files falls back to index.html
+	# so client-side routes such as /prices survive a page reload.
+	handle {
+		root * /var/www/fuelpricecompass/web
+		try_files {path} /index.html
+		file_server
+	}
+}

@@ -1,0 +1,60 @@
+# Minimal CI: the deployment claim is only credible if the same commands work on a clean machine.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # The solution targets net10.0, so the runner needs the matching SDK.
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      # The UI is a React + Vite SPA, built with Node before it is served as static files.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: src/FuelPriceCompass.Web/package-lock.json
+
+      - run: npm ci
+        working-directory: src/FuelPriceCompass.Web
+      # Quality gates first: they are cheap and fail on the most common mistakes.
+      - run: npm run lint
+        working-directory: src/FuelPriceCompass.Web
+      - run: npm run format:check
+        working-directory: src/FuelPriceCompass.Web
+      - run: npm test
+        working-directory: src/FuelPriceCompass.Web
+      # The hand-written DTO types must match the API description; typecheck covers that, and this step
+      # proves the generated client types are current with the committed description.
+      - run: npm run api:types && git diff --exit-code -- src/api/openapi.gen.ts
+        working-directory: src/FuelPriceCompass.Web
+      - run: npm run build
+        working-directory: src/FuelPriceCompass.Web
+
+      # --no-restore on build/test catches a forgotten package reference early.
+      - run: dotnet restore FuelPriceCompass.slnx
+      - run: dotnet build FuelPriceCompass.slnx --no-restore -c Release
+      - run: dotnet test tests/FuelPriceCompass.Tests --no-build -c Release
+      # Fails when a backend file does not match .editorconfig (whitespace, usings, style rules).
+      - run: dotnet format FuelPriceCompass.slnx --verify-no-changes --verbosity quiet
+      # The committed OpenAPI description must match what the API actually serves. The ingest timer is
+      # switched off so the check does not download the public sources.
+      - name: Check OpenAPI snapshot
+        env:
+          ASPNETCORE_URLS: http://localhost:5080
+          ASPNETCORE_ENVIRONMENT: Development
+          Ingestion__Enabled: 'false'
+        run: |
+          dotnet run --no-build -c Release --project src/FuelPriceCompass.Api &
+          for i in $(seq 1 60); do curl -sf localhost:5080/healthz >/dev/null && break; sleep 2; done
+          curl -sf localhost:5080/openapi/v1.json -o /tmp/served.json
+          python3 -c "import json,sys; a=json.load(open('/tmp/served.json')); b=json.load(open('src/FuelPriceCompass.Web/openapi/openapi.json')); sys.exit(0 if a==b else 'OpenAPI snapshot is stale: run the API, export /openapi/v1.json and npm run api:types')"

@@ -1,0 +1,40 @@
+# systemd unit for the API. The published build is self-contained (linux-x64), so no .NET runtime
+# has to be installed on the server.
+#
+# Install:
+#   sudo cp deploy/fuelpricecompass.service /etc/systemd/system/
+#   sudo systemctl enable --now fuelpricecompass
+
+[Unit]
+Description=FuelPriceCompass API
+# Wait for the network because the first refresh downloads the source files.
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# Dedicated unprivileged user: the service never needs root and only writes to its own folder.
+User=fuelpricecompass
+Group=fuelpricecompass
+WorkingDirectory=/opt/fuelpricecompass/api
+ExecStart=/opt/fuelpricecompass/api/FuelPriceCompass.Api
+
+# Kestrel binds to loopback only; Caddy terminates TLS and proxies /api to this port.
+Environment=ASPNETCORE_URLS=http://127.0.0.1:5000
+Environment=ASPNETCORE_ENVIRONMENT=Production
+
+Restart=always
+RestartSec=5
+
+# Hardening: no privilege escalation, private /tmp, read-only system except the SQLite/raw-data folder.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+# The folder must exist before the first start (README section 10), or systemd refuses to start.
+ReadWritePaths=/opt/fuelpricecompass/api/App_Data
+
+[Install]
+WantedBy=multi-user.target
+
+# Key that allows POST /api/refresh outside Development (sent as the X-Api-Key header). Without it the
+# refresh endpoint refuses every request in production. Keep the real value out of the repository.
+# Environment=Admin__ApiKey=replace-with-a-long-random-value
