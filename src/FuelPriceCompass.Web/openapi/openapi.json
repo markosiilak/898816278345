@@ -1,0 +1,1318 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "FuelPriceCompass.Api | v1",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:5080/"
+    }
+  ],
+  "paths": {
+    "/api/health": {
+      "get": {
+        "tags": [
+          "FuelPriceCompass.Api"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthReport"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/electricity": {
+      "get": {
+        "tags": [
+          "FuelPriceCompass.Api"
+        ],
+        "parameters": [
+          {
+            "name": "months",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 16
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ElectricityMarketResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/prices": {
+      "get": {
+        "tags": [
+          "FuelPriceCompass.Api"
+        ],
+        "parameters": [
+          {
+            "name": "product",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "diesel"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "withTaxes",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PriceSeries"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/decomposition": {
+      "get": {
+        "tags": [
+          "FuelPriceCompass.Api"
+        ],
+        "parameters": [
+          {
+            "name": "product",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "diesel"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "take",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "asc"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DecompositionResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/forecast": {
+      "get": {
+        "tags": [
+          "FuelPriceCompass.Api"
+        ],
+        "parameters": [
+          {
+            "name": "product",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "diesel"
+            }
+          },
+          {
+            "name": "horizon",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 4
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForecastResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/recommendation": {
+      "get": {
+        "tags": [
+          "FuelPriceCompass.Api"
+        ],
+        "parameters": [
+          {
+            "name": "product",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "diesel"
+            }
+          },
+          {
+            "name": "tank",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecommendationResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sales": {
+      "get": {
+        "tags": [
+          "FuelPriceCompass.Api"
+        ],
+        "parameters": [
+          {
+            "name": "months",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 36
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SalesResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/demand-forecast": {
+      "get": {
+        "tags": [
+          "FuelPriceCompass.Api"
+        ],
+        "operationId": "DemandForecast",
+        "parameters": [
+          {
+            "name": "product",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "diesel"
+            }
+          },
+          {
+            "name": "horizon",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 6
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DemandForecastResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/export/sales.csv": {
+      "get": {
+        "tags": [
+          "FuelPriceCompass.Api"
+        ],
+        "operationId": "ExportSales",
+        "parameters": [
+          {
+            "name": "months",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 120
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/export/decomposition.csv": {
+      "get": {
+        "tags": [
+          "FuelPriceCompass.Api"
+        ],
+        "operationId": "ExportDecomposition",
+        "parameters": [
+          {
+            "name": "product",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "diesel"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/feedback": {
+      "post": {
+        "tags": [
+          "FuelPriceCompass.Api"
+        ],
+        "operationId": "SubmitFeedback",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FeedbackRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/feedback/summary": {
+      "get": {
+        "tags": [
+          "FuelPriceCompass.Api"
+        ],
+        "operationId": "FeedbackSummary",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FeedbackSummary"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ask": {
+      "post": {
+        "tags": [
+          "FuelPriceCompass.Api"
+        ],
+        "operationId": "AskModels",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AskRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AskResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/refresh": {
+      "post": {
+        "tags": [
+          "FuelPriceCompass.Api"
+        ],
+        "summary": "Runs the ingestion pipeline now. Requires X-Api-Key outside Development.",
+        "operationId": "RefreshData",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IngestBatchResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AskRequest": {
+        "required": [
+          "question",
+          "product",
+          "language"
+        ],
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "product": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "language": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "AskResponse": {
+        "required": [
+          "answer",
+          "source"
+        ],
+        "type": "object",
+        "properties": {
+          "answer": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "source": {
+            "type": "string"
+          }
+        }
+      },
+      "CountySalesSummary": {
+        "required": [
+          "county",
+          "petrolLitres",
+          "petrolChangePct",
+          "dieselLitres",
+          "dieselChangePct"
+        ],
+        "type": "object",
+        "properties": {
+          "county": {
+            "type": "string"
+          },
+          "petrolLitres": {
+            "type": "number",
+            "format": "double"
+          },
+          "petrolChangePct": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "dieselLitres": {
+            "type": "number",
+            "format": "double"
+          },
+          "dieselChangePct": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          }
+        }
+      },
+      "DecompositionPoint": {
+        "required": [
+          "week",
+          "retail",
+          "productCost",
+          "excise",
+          "vat",
+          "impliedSpread"
+        ],
+        "type": "object",
+        "properties": {
+          "week": {
+            "type": "string",
+            "format": "date"
+          },
+          "retail": {
+            "type": "number",
+            "format": "double"
+          },
+          "productCost": {
+            "type": "number",
+            "format": "double"
+          },
+          "excise": {
+            "type": "number",
+            "format": "double"
+          },
+          "vat": {
+            "type": "number",
+            "format": "double"
+          },
+          "impliedSpread": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "DecompositionResponse": {
+        "required": [
+          "product",
+          "formula",
+          "points"
+        ],
+        "type": "object",
+        "properties": {
+          "product": {
+            "type": "string"
+          },
+          "formula": {
+            "type": "string"
+          },
+          "points": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DecompositionPoint"
+            }
+          },
+          "formulaCode": {
+            "type": "string",
+            "default": "decomposition"
+          }
+        }
+      },
+      "DemandForecastPoint": {
+        "required": [
+          "month",
+          "litres",
+          "lower80",
+          "upper80"
+        ],
+        "type": "object",
+        "properties": {
+          "month": {
+            "type": "string",
+            "format": "date"
+          },
+          "litres": {
+            "type": "number",
+            "format": "double"
+          },
+          "lower80": {
+            "type": "number",
+            "format": "double"
+          },
+          "upper80": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "DemandForecastResponse": {
+        "required": [
+          "product",
+          "modelCode",
+          "mape",
+          "naiveMape",
+          "windowsWon",
+          "windows",
+          "points"
+        ],
+        "type": "object",
+        "properties": {
+          "product": {
+            "type": "string"
+          },
+          "modelCode": {
+            "type": "string"
+          },
+          "mape": {
+            "type": "number",
+            "format": "double"
+          },
+          "naiveMape": {
+            "type": "number",
+            "format": "double"
+          },
+          "windowsWon": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "windows": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "points": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DemandForecastPoint"
+            }
+          }
+        }
+      },
+      "ElectricityMarketResponse": {
+        "required": [
+          "months",
+          "latestInterval"
+        ],
+        "type": "object",
+        "properties": {
+          "months": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ElectricityMonth"
+            }
+          },
+          "latestInterval": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "ElectricityMonth": {
+        "required": [
+          "month",
+          "averageCentsPerKwh",
+          "intervals"
+        ],
+        "type": "object",
+        "properties": {
+          "month": {
+            "type": "string",
+            "format": "date"
+          },
+          "averageCentsPerKwh": {
+            "type": "number",
+            "format": "double"
+          },
+          "intervals": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "FeedbackRequest": {
+        "required": [
+          "product",
+          "action",
+          "helpful",
+          "comment"
+        ],
+        "type": "object",
+        "properties": {
+          "product": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "action": {
+            "type": "string"
+          },
+          "helpful": {
+            "type": "boolean"
+          },
+          "comment": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "FeedbackSummary": {
+        "required": [
+          "product",
+          "helpful",
+          "notHelpful"
+        ],
+        "type": "object",
+        "properties": {
+          "product": {
+            "type": "string"
+          },
+          "helpful": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "notHelpful": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "ForecastMetrics": {
+        "required": [
+          "model",
+          "mae",
+          "mape",
+          "naiveMae",
+          "naiveMape",
+          "backtestWeeks"
+        ],
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string"
+          },
+          "mae": {
+            "type": "number",
+            "format": "double"
+          },
+          "mape": {
+            "type": "number",
+            "format": "double"
+          },
+          "naiveMae": {
+            "type": "number",
+            "format": "double"
+          },
+          "naiveMape": {
+            "type": "number",
+            "format": "double"
+          },
+          "backtestWeeks": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "windowsWon": {
+            "type": "integer",
+            "format": "int32",
+            "default": 0
+          },
+          "windows": {
+            "type": "integer",
+            "format": "int32",
+            "default": 0
+          }
+        }
+      },
+      "ForecastPoint": {
+        "required": [
+          "week",
+          "point",
+          "lower80",
+          "upper80"
+        ],
+        "type": "object",
+        "properties": {
+          "week": {
+            "type": "string",
+            "format": "date"
+          },
+          "point": {
+            "type": "number",
+            "format": "double"
+          },
+          "lower80": {
+            "type": "number",
+            "format": "double"
+          },
+          "upper80": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "ForecastResponse": {
+        "required": [
+          "product",
+          "modelDescription",
+          "metrics",
+          "points"
+        ],
+        "type": "object",
+        "properties": {
+          "product": {
+            "type": "string"
+          },
+          "modelDescription": {
+            "type": "string"
+          },
+          "metrics": {
+            "$ref": "#/components/schemas/ForecastMetrics"
+          },
+          "points": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ForecastPoint"
+            }
+          },
+          "modelCode": {
+            "type": "string",
+            "default": ""
+          }
+        }
+      },
+      "HealthReport": {
+        "required": [
+          "status",
+          "retailPrices",
+          "crudePrices",
+          "productPrices",
+          "fxRates",
+          "fuelDemands",
+          "fuelSales",
+          "electricityPrices",
+          "lastIngest",
+          "failedSources",
+          "dataAsOf",
+          "staleSeries"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "retailPrices": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "crudePrices": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "productPrices": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "fxRates": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "fuelDemands": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "fuelSales": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "electricityPrices": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "lastIngest": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/IngestRunInfo"
+              }
+            ]
+          },
+          "failedSources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "dataAsOf": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "staleSeries": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "HttpValidationProblemDetails": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "title": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "status": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "detail": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "instance": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "errors": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "IngestBatchResult": {
+        "required": [
+          "totalRows",
+          "sources"
+        ],
+        "type": "object",
+        "properties": {
+          "totalRows": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IngestSummary"
+            }
+          }
+        }
+      },
+      "IngestRunInfo": {
+        "required": [
+          "id",
+          "source",
+          "startedAt",
+          "finishedAt",
+          "rows",
+          "success",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "source": {
+            "type": "string"
+          },
+          "startedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "finishedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "rows": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "success": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
+          "message": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "IngestSummary": {
+        "required": [
+          "source",
+          "rows",
+          "success",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "rows": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "PricePoint": {
+        "required": [
+          "week",
+          "eurPerLitre"
+        ],
+        "type": "object",
+        "properties": {
+          "week": {
+            "type": "string",
+            "format": "date"
+          },
+          "eurPerLitre": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "PriceSeries": {
+        "required": [
+          "product",
+          "points"
+        ],
+        "type": "object",
+        "properties": {
+          "product": {
+            "type": "string"
+          },
+          "points": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PricePoint"
+            }
+          }
+        }
+      },
+      "RecommendationResponse": {
+        "required": [
+          "product",
+          "currentPrice",
+          "expectedPriceInTwoWeeks",
+          "action",
+          "expectedSavingEur",
+          "rationale"
+        ],
+        "type": "object",
+        "properties": {
+          "product": {
+            "type": "string"
+          },
+          "currentPrice": {
+            "type": "number",
+            "format": "double"
+          },
+          "expectedPriceInTwoWeeks": {
+            "type": "number",
+            "format": "double"
+          },
+          "action": {
+            "type": "string"
+          },
+          "expectedSavingEur": {
+            "type": "number",
+            "format": "double"
+          },
+          "rationale": {
+            "type": "string"
+          },
+          "rationaleCode": {
+            "type": "string",
+            "default": ""
+          },
+          "rationaleParams": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "additionalProperties": {
+              "type": "number",
+              "format": "double"
+            }
+          }
+        }
+      },
+      "SalesMonth": {
+        "required": [
+          "month",
+          "euro95",
+          "euro98",
+          "diesel",
+          "priceEuro95",
+          "priceDiesel"
+        ],
+        "type": "object",
+        "properties": {
+          "month": {
+            "type": "string",
+            "format": "date"
+          },
+          "euro95": {
+            "type": "number",
+            "format": "double"
+          },
+          "euro98": {
+            "type": "number",
+            "format": "double"
+          },
+          "diesel": {
+            "type": "number",
+            "format": "double"
+          },
+          "priceEuro95": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "priceDiesel": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          }
+        }
+      },
+      "SalesResponse": {
+        "required": [
+          "months",
+          "summary",
+          "counties"
+        ],
+        "type": "object",
+        "properties": {
+          "months": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SalesMonth"
+            }
+          },
+          "summary": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/SalesSummary"
+              }
+            ]
+          },
+          "counties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CountySalesSummary"
+            }
+          }
+        }
+      },
+      "SalesSummary": {
+        "required": [
+          "latestMonth",
+          "petrolLitres",
+          "dieselLitres",
+          "petrolChangePct",
+          "dieselChangePct",
+          "share98Pct"
+        ],
+        "type": "object",
+        "properties": {
+          "latestMonth": {
+            "type": "string",
+            "format": "date"
+          },
+          "petrolLitres": {
+            "type": "number",
+            "format": "double"
+          },
+          "dieselLitres": {
+            "type": "number",
+            "format": "double"
+          },
+          "petrolChangePct": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "dieselChangePct": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "share98Pct": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "FuelPriceCompass.Api"
+    }
+  ]
+}
