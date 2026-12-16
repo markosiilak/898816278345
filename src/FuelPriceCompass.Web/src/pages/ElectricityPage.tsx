@@ -13,7 +13,7 @@ import {
 } from '@/data/electricity';
 import type { ElectricityPackage, PackageKind } from '@/data/electricity';
 import { seriesColors } from '@/lib/colors';
-import { formatCents, formatEuro, formatMonth, formatWeek } from '@/lib/format';
+import { formatCents, formatEuro, formatMonth, formatWeek, labelText } from '@/lib/format';
 import { tokens } from '@/lib/theme';
 
 const KIND_COLOR: Record<PackageKind, string> = {
@@ -113,7 +113,9 @@ export default function ElectricityPage() {
       </div>
 
       <LoadingArea visible={market.isPending} minHeight={tokens.size.loading.page}>
-        {market.isError && <ErrorState message={market.error.message} onRetry={() => market.refetch()} />}
+        {market.isError && (
+          <ErrorState message={market.error.message} onRetry={() => void market.refetch()} />
+        )}
         {market.isSuccess && !summary && <EmptyState message={t('electricity.noMarketData')} />}
 
         {summary && (
@@ -181,7 +183,7 @@ export default function ElectricityPage() {
                 yAxisProps={{ domain: [0, 'auto'], width: tokens.plot.axisWidth }}
                 tooltipProps={{
                   labelFormatter: (label: unknown) =>
-                    /^\d{4}-/.test(String(label)) ? formatMonth(String(label)) : String(label ?? ''),
+                    /^\d{4}-/.test(labelText(label)) ? formatMonth(labelText(label)) : labelText(label),
                 }}
                 legendProps={{ verticalAlign: 'bottom' }}
               />

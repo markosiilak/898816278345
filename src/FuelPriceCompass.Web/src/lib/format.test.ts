@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatDelta, formatPrice, formatPercent } from '@/lib/format';
+import { formatDelta, formatPrice, formatPercent, labelText } from '@/lib/format';
 
 describe('formatPrice', () => {
   it('always shows three decimals with an Estonian decimal comma', () => {
@@ -21,5 +21,18 @@ describe('formatDelta', () => {
 describe('formatPercent', () => {
   it('uses one decimal and a percent sign', () => {
     expect(formatPercent(2.7427)).toBe('2,7%');
+  });
+});
+
+describe('labelText', () => {
+  it('keeps strings and numbers', () => {
+    expect(labelText('2026-03')).toBe('2026-03');
+    expect(labelText(5)).toBe('5');
+  });
+
+  it('turns anything else into an empty string', () => {
+    expect(labelText(undefined)).toBe('');
+    expect(labelText(null)).toBe('');
+    expect(labelText({})).toBe('');
   });
 });

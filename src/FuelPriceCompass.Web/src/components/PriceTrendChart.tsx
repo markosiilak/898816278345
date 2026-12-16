@@ -3,13 +3,13 @@ import { Box, VisuallyHidden } from '@mantine/core';
 import { useTranslation } from 'react-i18next';
 import type { PricePoint } from '@/api/types';
 import { seriesColors } from '@/lib/colors';
-import { formatPrice, formatWeek, formatWeekLong } from '@/lib/format';
+import { formatPrice, formatWeek, formatWeekLong, labelText } from '@/lib/format';
 import { tokens } from '@/lib/theme';
 
 // Recharts calls the label formatter with whatever the axis currently holds - and with an empty value
 // while the tooltip is inactive - so anything that is not an ISO date is passed through unchanged.
 function formatTooltipWeek(label: unknown): string {
-  const value = String(label ?? '');
+  const value = labelText(label);
   return /^\d{4}-\d{2}-\d{2}$/.test(value) ? formatWeekLong(value) : value;
 }
 
@@ -17,12 +17,14 @@ function formatTooltipWeek(label: unknown): string {
 // gzipped, so this component is loaded lazily (see HomePage) and never blocks the first paint.
 export default function PriceTrendChart({ points }: { points: PricePoint[] }) {
   const { t } = useTranslation();
-  if (points.length === 0) return null;
+  const firstPoint = points[0];
+  const lastPoint = points[points.length - 1];
+  if (!firstPoint || !lastPoint) return null;
 
   const data = points.map((point) => ({ week: point.week, price: point.eurPerLitre }));
-  const first = points[0].week;
-  const last = points[points.length - 1].week;
-  const latest = points[points.length - 1].eurPerLitre;
+  const first = firstPoint.week;
+  const last = lastPoint.week;
+  const latest = lastPoint.eurPerLitre;
 
   return (
     <Box>

@@ -48,7 +48,10 @@ async function postJson<T>(path: string, body: unknown): Promise<T | undefined> 
 }
 
 async function getJson<T>(path: string, signal?: AbortSignal): Promise<T> {
-  const response = await fetch(`${baseUrl}${path}`, { signal, headers: { Accept: 'application/json' } });
+  const response = await fetch(`${baseUrl}${path}`, {
+    signal: signal ?? null,
+    headers: { Accept: 'application/json' },
+  });
 
   if (!response.ok) {
     // The body is server text (often English or a stack trace), so it is logged for developers and

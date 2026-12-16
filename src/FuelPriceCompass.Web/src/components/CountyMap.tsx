@@ -72,12 +72,17 @@ interface Projected {
 // Equirectangular projection with the longitude scaled, fitted to the whole country.
 function project(collection: CountyFeatureCollection): Projected {
   const positions = collection.features.flatMap((feature) => rings(feature.geometry).flat());
-  const minLon = Math.min(...positions.map(([lon]) => lon));
-  const maxLon = Math.max(...positions.map(([lon]) => lon));
-  const minLat = Math.min(...positions.map(([, lat]) => lat));
-  const maxLat = Math.max(...positions.map(([, lat]) => lat));
+  // A GeoJSON position is [lon, lat, ...]. A missing value becomes NaN, so a malformed file breaks the
+  // drawing visibly instead of silently drawing at 0.
+  const minLon = Math.min(...positions.map(([lon = NaN]) => lon));
+  const maxLon = Math.max(...positions.map(([lon = NaN]) => lon));
+  const minLat = Math.min(...positions.map(([, lat = NaN]) => lat));
+  const maxLat = Math.max(...positions.map(([, lat = NaN]) => lat));
 
-  const toXY = ([lon, lat]: GeoJSON.Position): [number, number] => [(lon - minLon) * LON_SCALE, maxLat - lat];
+  const toXY = ([lon = NaN, lat = NaN]: GeoJSON.Position): [number, number] => [
+    (lon - minLon) * LON_SCALE,
+    maxLat - lat,
+  ];
   const width = (maxLon - minLon) * LON_SCALE;
   const height = maxLat - minLat;
   const pad = Math.max(width, height) * VIEW_PADDING;
@@ -171,7 +176,7 @@ export default function CountyMap({ counties }: { counties: CountySalesSummary[]
         <SegmentedControl
           size="xs"
           value={metric}
-          onChange={(value) => setMetric(value as Metric)}
+          onChange={(value) => setMetric(value)}
           data={[
             { value: 'petrol', label: t('demand.petrol') },
             { value: 'diesel', label: t('demand.diesel') },

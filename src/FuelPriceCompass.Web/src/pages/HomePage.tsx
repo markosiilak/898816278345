@@ -51,7 +51,7 @@ export default function HomePage() {
   const [activeProductIndex, setActiveProductIndex] = useState(0);
   const carouselRoot = useRef<HTMLDivElement>(null);
   useCarouselLabels(carouselRoot);
-  const activeProduct = heroProducts[activeProductIndex];
+  const activeProduct = heroProducts[activeProductIndex] ?? 'Diesel';
   const from = monthsAgo(12);
 
   const health = useHealth();
@@ -157,7 +157,7 @@ export default function HomePage() {
                     {decomposition.isError && (
                       <ErrorState
                         message={decomposition.error.message}
-                        onRetry={() => decomposition.refetch()}
+                        onRetry={() => void decomposition.refetch()}
                       />
                     )}
                     {latest && (
@@ -196,7 +196,7 @@ export default function HomePage() {
           <CardBox title={t('home.dataStatus')} description={t('home.dataStatusDesc')}>
             <LoadingArea visible={health.isPending} minHeight={tokens.size.loading.status}>
               {health.isError && (
-                <ErrorState message={health.error.message} onRetry={() => health.refetch()} />
+                <ErrorState message={health.error.message} onRetry={() => void health.refetch()} />
               )}
               {health.data && (
                 <Stack gap="xs">
@@ -248,7 +248,9 @@ export default function HomePage() {
         }
       >
         <LoadingArea visible={prices.isPending} minHeight={tokens.size.chartSmall}>
-          {prices.isError && <ErrorState message={prices.error.message} onRetry={() => prices.refetch()} />}
+          {prices.isError && (
+            <ErrorState message={prices.error.message} onRetry={() => void prices.refetch()} />
+          )}
           {prices.data && prices.data.points.length > 0 && (
             <Suspense fallback={<Box h={tokens.size.chartSmall} />}>
               <PriceTrendChart points={prices.data.points} />
@@ -282,7 +284,7 @@ function CountyMapCard() {
         }
       >
         <LoadingArea visible={sales.isPending} minHeight={tokens.size.panel}>
-          {sales.isError && <ErrorState message={sales.error.message} onRetry={() => sales.refetch()} />}
+          {sales.isError && <ErrorState message={sales.error.message} onRetry={() => void sales.refetch()} />}
           {sales.isSuccess && sales.data.counties.length === 0 && <EmptyState message={t('common.noData')} />}
           {sales.isSuccess && sales.data.counties.length > 0 && (
             <Suspense fallback={<Box h={tokens.size.panel} />}>
@@ -323,7 +325,7 @@ function OtherPages() {
             >
               <LoadingArea visible={sales.isPending} minHeight={tokens.size.loading.status}>
                 {sales.isError && (
-                  <ErrorState message={sales.error.message} onRetry={() => sales.refetch()} />
+                  <ErrorState message={sales.error.message} onRetry={() => void sales.refetch()} />
                 )}
                 {sales.isSuccess && !summary && <EmptyState message={t('common.noData')} />}
                 {summary && (
@@ -357,7 +359,10 @@ function OtherPages() {
             >
               <LoadingArea visible={electricity.isPending} minHeight={tokens.size.loading.status}>
                 {electricity.isError && (
-                  <ErrorState message={electricity.error.message} onRetry={() => electricity.refetch()} />
+                  <ErrorState
+                    message={electricity.error.message}
+                    onRetry={() => void electricity.refetch()}
+                  />
                 )}
                 {electricity.isSuccess && !market && <EmptyState message={t('common.noData')} />}
                 {market && (
@@ -417,7 +422,7 @@ function LatestWeekSlide({ product, from, active }: LatestWeekSlideProps) {
           </Text>
 
           {decomposition.isError && (
-            <ErrorState message={decomposition.error.message} onRetry={() => decomposition.refetch()} />
+            <ErrorState message={decomposition.error.message} onRetry={() => void decomposition.refetch()} />
           )}
           {decomposition.isSuccess && !latest && <EmptyState message={t('common.noData')} />}
 

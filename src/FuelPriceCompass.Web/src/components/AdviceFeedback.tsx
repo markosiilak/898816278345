@@ -45,7 +45,7 @@ export default function AdviceFeedback({
         variant="light"
         color="navy"
         disabled={state === 'sending'}
-        onClick={() => send(true)}
+        onClick={() => void send(true)}
       >
         {t('feedback.helpful')}
       </Button>
@@ -54,7 +54,7 @@ export default function AdviceFeedback({
         variant="subtle"
         color="gray"
         disabled={state === 'sending'}
-        onClick={() => send(false)}
+        onClick={() => void send(false)}
       >
         {t('feedback.notHelpful')}
       </Button>

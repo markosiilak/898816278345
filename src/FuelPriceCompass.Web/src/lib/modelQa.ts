@@ -63,9 +63,10 @@ export interface AnswerInput {
   intent: Intent;
   product: FuelProduct;
   productLabel: string;
-  forecast?: ForecastResponse;
-  demand?: DemandForecastResponse;
-  recommendation?: RecommendationResponse;
+  // `| undefined` because callers pass TanStack Query `data`, which is undefined while loading.
+  forecast?: ForecastResponse | undefined;
+  demand?: DemandForecastResponse | undefined;
+  recommendation?: RecommendationResponse | undefined;
 }
 
 const eur = (value: number) => formatPrice(value);

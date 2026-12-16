@@ -1,4 +1,5 @@
 import { Badge, Group, Stack, Table, Text } from '@mantine/core';
+import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import type { FuelProduct } from '@/api/types';
 import { useForecast, useRecommendation } from '@/api/queries';
@@ -24,7 +25,9 @@ export default function ForecastPanel({ product }: { product: FuelProduct }) {
       visible={forecast.isPending || recommendation.isPending}
       minHeight={tokens.size.loading.forecast}
     >
-      {forecast.isError && <ErrorState message={forecast.error.message} onRetry={() => forecast.refetch()} />}
+      {forecast.isError && (
+        <ErrorState message={forecast.error.message} onRetry={() => void forecast.refetch()} />
+      )}
 
       {forecast.data && !hasHistory && <EmptyState message={t('errors.forecastTooLittle')} />}
 
@@ -104,7 +107,7 @@ export default function ForecastPanel({ product }: { product: FuelProduct }) {
   );
 }
 
-type TranslateFn = (key: string, options?: Record<string, unknown>) => string;
+type TranslateFn = TFunction;
 
 function modelLabel(model: string, t: TranslateFn): string {
   if (model.startsWith('Naiivne')) return t('forecast.modelNaive');

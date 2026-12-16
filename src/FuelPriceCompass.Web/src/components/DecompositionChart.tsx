@@ -3,7 +3,7 @@ import { useMediaQuery } from '@mantine/hooks';
 import { useTranslation } from 'react-i18next';
 import type { DecompositionPoint } from '@/api/types';
 import { seriesColors } from '@/lib/colors';
-import { formatPrice, formatWeek, formatWeekLong } from '@/lib/format';
+import { formatPrice, formatWeek, formatWeekLong, labelText } from '@/lib/format';
 import { tokens } from '@/lib/theme';
 
 // Four stacked cost layers plus the retail line on top, so the sum of the areas is the pump price.
@@ -19,7 +19,7 @@ function buildSeries(t: (key: string) => string): CompositeChartSeries[] {
 
 // Recharts omits the label while the tooltip is inactive, so fall back to the raw value.
 function formatTooltipWeek(label: unknown): string {
-  const value = String(label ?? '');
+  const value = labelText(label);
   return /^\d{4}-\d{2}-\d{2}$/.test(value) ? formatWeekLong(value) : value;
 }
 

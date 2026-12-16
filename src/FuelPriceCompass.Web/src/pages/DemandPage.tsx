@@ -23,7 +23,7 @@ import DemandForecast from '@/components/DemandForecast';
 import type { Product } from '@/components/DemandForecast';
 import { EmptyState, ErrorState, LoadingArea } from '@/components/States';
 import { salesColors } from '@/lib/colors';
-import { formatMillions, formatMonth, formatPercent, formatPrice } from '@/lib/format';
+import { formatMillions, formatMonth, formatPercent, formatPrice, labelText } from '@/lib/format';
 import { tokens } from '@/lib/theme';
 
 // The county map is a small SVG; it is still lazy so its code is only fetched when the Kaart tab opens.
@@ -48,7 +48,7 @@ const chartProps = {
   xAxisProps: { tickFormatter: formatMonth, minTickGap: tokens.plot.tickGap },
   tooltipProps: {
     labelFormatter: (label: unknown) =>
-      /^\d{4}-/.test(String(label)) ? formatMonth(String(label)) : String(label ?? ''),
+      /^\d{4}-/.test(labelText(label)) ? formatMonth(labelText(label)) : labelText(label),
   },
   legendProps: { verticalAlign: 'bottom' as const },
 };
@@ -80,7 +80,7 @@ export default function DemandPage() {
       </div>
 
       <LoadingArea visible={sales.isPending} minHeight={tokens.size.loading.page}>
-        {sales.isError && <ErrorState message={sales.error.message} onRetry={() => sales.refetch()} />}
+        {sales.isError && <ErrorState message={sales.error.message} onRetry={() => void sales.refetch()} />}
         {sales.isSuccess && !summary && <EmptyState message={t('errors.noSalesData')} />}
 
         {sales.data && summary && (
@@ -225,7 +225,7 @@ export default function DemandPage() {
                 <SegmentedControl
                   size="xs"
                   value={forecastProduct}
-                  onChange={(value) => setForecastProduct(value as Product)}
+                  onChange={(value) => setForecastProduct(value)}
                   data={[
                     { value: 'Euro95', label: t('products.Euro95') },
                     { value: 'Diesel', label: t('products.Diesel') },

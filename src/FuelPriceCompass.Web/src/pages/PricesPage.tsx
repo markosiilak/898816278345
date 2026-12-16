@@ -117,7 +117,7 @@ export default function PricesPage() {
 
       <LoadingArea visible={decomposition.isPending} minHeight={tokens.size.loading.page}>
         {decomposition.isError && (
-          <ErrorState message={decomposition.error.message} onRetry={() => decomposition.refetch()} />
+          <ErrorState message={decomposition.error.message} onRetry={() => void decomposition.refetch()} />
         )}
 
         {decomposition.isSuccess && !latest && <EmptyState message={t('errors.noDataPeriod')} />}
@@ -189,7 +189,9 @@ export default function PricesPage() {
               mb="sm"
             >
               <LoadingArea visible={feed.isPending} minHeight={tokens.size.loading.feed}>
-                {feed.isError && <ErrorState message={feed.error.message} onRetry={() => feed.refetch()} />}
+                {feed.isError && (
+                  <ErrorState message={feed.error.message} onRetry={() => void feed.refetch()} />
+                )}
                 {feed.isSuccess && feedPoints.length === 0 && <EmptyState message={t('common.noData')} />}
 
                 {feedPoints.length > 0 && <PriceTimeline points={feedPoints} />}

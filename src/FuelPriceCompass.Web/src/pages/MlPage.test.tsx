@@ -23,11 +23,11 @@ const forecast = {
 
 // One fetch mock for the whole page: the model endpoint answers `ask`, the rest get plausible data.
 function mockApi(ask: () => Response) {
-  return vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, init) => {
-    const url = String(input);
-    if (url.includes('/api/ask') && init?.method === 'POST') return ask();
-    if (url.includes('/api/forecast')) return new Response(JSON.stringify(forecast));
-    return new Response('{}', { status: 404 });
+  return vi.spyOn(globalThis, 'fetch').mockImplementation((input, init) => {
+    const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+    if (url.includes('/api/ask') && init?.method === 'POST') return Promise.resolve(ask());
+    if (url.includes('/api/forecast')) return Promise.resolve(new Response(JSON.stringify(forecast)));
+    return Promise.resolve(new Response('{}', { status: 404 }));
   });
 }
 

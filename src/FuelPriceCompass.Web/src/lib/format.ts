@@ -83,3 +83,9 @@ export function formatPriceValue(value: number): string {
 export function formatPercentValue(value: number): string {
   return formatPercent(value);
 }
+
+// Chart libraries pass tooltip and axis labels as `unknown`. Only strings and numbers are real labels;
+// anything else (an object, undefined while the tooltip is inactive) becomes an empty string.
+export function labelText(label: unknown): string {
+  return typeof label === 'string' || typeof label === 'number' ? String(label) : '';
+}

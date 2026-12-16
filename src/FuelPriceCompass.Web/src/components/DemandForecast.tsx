@@ -20,7 +20,9 @@ export default function DemandForecast({ product }: DemandForecastProps) {
 
   return (
     <LoadingArea visible={forecast.isPending} minHeight={tokens.size.loading.demandForecast}>
-      {forecast.isError && <ErrorState message={forecast.error.message} onRetry={() => forecast.refetch()} />}
+      {forecast.isError && (
+        <ErrorState message={forecast.error.message} onRetry={() => void forecast.refetch()} />
+      )}
       {data?.modelCode === 'no-history' && <EmptyState message={t('demand.forecastNoHistory')} />}
       {data && data.modelCode !== 'no-history' && (
         <>

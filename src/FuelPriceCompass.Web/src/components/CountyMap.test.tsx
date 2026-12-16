@@ -69,6 +69,7 @@ describe('CountyMap', () => {
 
     await waitFor(() => expect(container.querySelectorAll('path').length).toBe(2));
     const hiiumaa = container.querySelectorAll('path')[1];
+    if (!hiiumaa) throw new Error('Hiiumaa path was not rendered');
     fireEvent.click(hiiumaa);
 
     expect(window.localStorage.getItem('fpc.demand.county')).toBe('Hiiu maakond');
