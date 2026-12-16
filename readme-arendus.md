@@ -6,8 +6,10 @@
 >
 > Rakenduse link on kirjas [README](./README.md) jaotises „Submitting to the reviewers“.
 >
-> Arvud kajastavad seisu **14.12.2026**. Kontrollisin need üle kohaliku andmebaasi ja API vastuste põhjal
-> (`/api/decomposition`, `/api/forecast`, `/api/demand-forecast`, `/api/sales`). Andmete uuenedes arvud muutuvad.
+> Arvud kajastavad seisu **16.12.2026**. Kontrollisin need üle kohaliku andmebaasi ja API vastuste põhjal
+> (`/api/decomposition`, `/api/forecast`, `/api/demand-forecast`, `/api/sales`). Mudelite võrdlused (jaotis 4,
+> „Kas valikud peavad vastu?“) on mõõdetud testiga `tests/FuelPriceCompass.Tests/ModelExperiments.cs`. Andmete uuenedes
+> arvud muutuvad.
 
 ## Sisukord
 
@@ -28,14 +30,18 @@
   hinnaprognoosis naiivset võrdlusalust („hind jääb samaks“): mudel võitis diisli ja bensiini 95 puhul vaid ühes
   kuuest aknast ning kütteõli puhul mitte üheski ([jaotis 4](#4-masinõpe-ja-selle-hindamine)).
 - **Ka nõudluse prognoos põhineb praegu võrdlusalusel** („sama palju kui mullu“) ja sisaldab 80% prognoosivahemikku.
+- **Valikute kontroll andis ebamugava tulemuse:** valitud puumudel (16 lehte, 150 puud) on mõõdetud variantidest
+  kehvemate hulgas. Lihtne lineaarne mudel (ridge) ja väiksemad puud olid samadel andmetel paremad. Reegel on siiski
+  õige: see hoiab kehvema mudeli teenindusest eemal. Paremaid variante ma ei võtnud kasutusele, sest valisin need
+  pärast tulemuste nägemist samadelt akendelt ([jaotis 4](#kas-valikud-peavad-vastu-tundlikkus-ja-alternatiivid)).
 - **Tööle kulus 13 tundi.** AI abil valmisid testid ja dokumentatsioon ning tehti kontrollid
   ([jaotis 5](#5-ajakulu) ja [jaotis 7](#7-ai-tööriistad)).
 
 ## 1. Kelle probleemi lahendasin
 
 **Rakenduse kasutaja on Alexela töötaja** — näiteks jaemüügi hinnastaja või võrgu juht. Tavalisel nädalal
-muutub pumbahind keskmiselt 5 senti, mistõttu on hinnastajal vaja muutusi tähelepanelikult jälgida
-(vt [jaotis 3](#3-mida-ma-analüüsist-järeldan)).
+muutub pumbahind keskmiselt 5,4 senti (diisel, 54 nädala keskmine absoluutne muutus), mistõttu on hinnastajal vaja
+muutusi tähelepanelikult jälgida (vt [jaotis 3](#3-mida-ma-analüüsist-järeldan)).
 
 Hinnastaja peab teadma:
 
@@ -53,15 +59,20 @@ Rakendus ei ole mõeldud tankla kliendile.
 
 ## 2. Kasutatud andmed
 
-| Andmestik                                                              | Allikas                                                | Sagedus                   | Kirjeid andmebaasis (14.12.2026)           |
+| Andmestik                                                              | Allikas                                                | Sagedus                   | Kirjeid andmebaasis (16.12.2026)           |
 | ---------------------------------------------------------------------- | ------------------------------------------------------ | ------------------------- | ------------------------------------------ |
 | Eesti jaemüügihind (95, diisel, kütteõli, LPG), aktsiisi ja KM ajalugu | EU Weekly Oil Bulletin (XLSX)                          | kord nädalas / muutumisel | 4 381 (kõik tooted, alates 2005)           |
-| Rafineeritud toodete hinnad (RBOB `RB=F`, kütteõli `HO=F`, USD/gal)    | Yahoo Finance chart API (JSON)                         | iga päev                  | 20 130 (diisel ja kütteõli mõlemad `HO=F`) |
+| Rafineeritud toodete hinnad (RBOB `RB=F`, kütteõli `HO=F`, USD/gal)    | Yahoo Finance chart API (JSON)                         | iga päev                  | 20 136 (diisel ja kütteõli mõlemad `HO=F`) |
 | Brenti toorõli (USD/bbl)                                               | FRED `DCOILBRENTEU` peegel (CSV)                       | iga päev                  | 9 147                                      |
-| EUR/USD kurss                                                          | ECB andmeportaal (CSV)                                 | iga päev                  | 4 340                                      |
+| EUR/USD kurss                                                          | ECB andmeportaal (CSV)                                 | iga päev                  | 4 342                                      |
 | Diislikütuse tarned Eesti siseturule (nõudlus)                         | Eurostat `nrg_cb_oilm`, `GID_OBS`/`O4671`              | kuu, 01.2008–08.2026      | 222                                        |
 | Tanklate jaemüük liitrites (95, 98, diisel; Eesti ja maakonnad)        | Maksu- ja Tolliamet, „Kütuse müügi koondandmed“ (XLSX) | kuu, 02.2019–11.2026      | 3 102 (282 riigi ja 2 820 maakonna rida)   |
 | Eesti päevane elektrihind (Nord Pool spot, 15 min, EUR/MWh)            | Elering NPS API (JSON, võtmeta)                        | iga päev (15 min samm)    | vt `/api/health` (`electricityPrices`)     |
+
+**Eurostati rida ei kasuta praegu ükski mudel ega leht.** Seda laaditakse ja loendatakse (`/api/health`,
+`fuelDemands`), kuid nõudlusmudel kasutab Maksu- ja Tolliameti müüki. Põhjus: see on kuine, liitrites, hõlmab bensiini
+ja diislit ning jaguneb maakondadeks, ja see ulatub novembrini, Eurostat aga ainult augustini ning ainult diislini
+riigi tasandil. Eurostati rida on praegu laaditud, kuid kasutuseta; seda saaks hiljem kasutada ristkontrolliks.
 
 ### Kolm valikut, mis tulemust mõjutasid
 
@@ -74,6 +85,18 @@ Rakendus ei ole mõeldud tankla kliendile.
    mudel vajab toote pumbahinna aastast muutust, mistõttu prognoosin nõudlust ainult bensiini 95 ja diisli puhul.
    Bensiini 98 **müük** on Maksu- ja Tolliameti andmetes siiski olemas ning kajastub nõudluse vaates. Koodis on
    `Euro98` väärtus reserveeritud, et andmebaasi vanad kirjed säilitaksid oma tähenduse.
+
+### Allikate valik ja selle piirangud
+
+- **Toote hind (Yahoo Finance, NYMEX `RB=F` ja `HO=F`).** Valisin selle, sest see on võtmeta avalik JSON-allikas,
+  millest saab 20 aasta päevaandmed. Piirangud: Yahoo API on mitteametlik ja ilma teenusetaseme lubaduseta; NYMEX on
+  USA noteering, mitte Euroopa oma (näiteks ICE gasoil või Eurobob), ning kütteõli `HO=F` esindab mõlemat, diislit ja
+  kütteõli. Selle ebakõla (ingl _basis_) kannab jääkvahe, mitte tootehind. Euroopa noteeringute avaliku, võtmeta
+  allika olemasolu ma põhjalikult ei kontrollinud.
+- **Brent (`datasets/oil-prices`, FRED peegel).** FRED ise blokeerib .NET-i klienti, seepärast kasutan peeglit. Peegel
+  on kolmanda osapoole hoidla ja võib uuendamise lõpetada (selle tõttu on `crude` praegu `/api/health` järgi vana).
+- **Maksu- ja Tolliameti fail** on avalik allalaadimislink; kui ameti URL muutub, jääb müük uuenemata, mida
+  `/api/health` näitab (`StaleSeries`).
 
 ### Elektri vaade
 
@@ -100,7 +123,7 @@ hinnast. Jääkvahe oli 0,173 €/l (10,3%).
 
 1. **Ainult tootehinna jälgimisega jääb pool pilti nägemata.** 54 nädala jooksul (01.12.2025–07.12.2026)
    oli diisli jääkvahe **0,037–0,365 €/l** (mediaan 0,168). Nädalaga muutus see keskmiselt 5,1 senti, samal ajal
-   kui tootehind muutus 4,6 senti. Seetõttu tasub jääkvahet jälgida sama hoolega kui tootehinda.
+   kui tootehind muutus 4,6 senti ja pumbahind kokku 5,4 senti. Seetõttu tasub jääkvahet jälgida sama hoolega kui tootehinda.
 2. **Maksumuudatused võivad hinda järsult muuta**, sõltumata turuolukorrast (käibemaks tõusis 22%-lt 24%-le
    01.07.2025). Seetõttu käsitlen aktsiisi ja käibemaksu muutusi mudelis eraldi astmeliste muutustena.
 3. **Riike saaks võrrelda**, et näha, kas hinnavahe tuleneb maksudest või jääkvahest. ELi keskmist rida pole ma
@@ -131,10 +154,13 @@ Kasutan ML.NETi **FastTree** mudelit (gradientvõimendatud otsustuspuud), mis pr
 mitte hinnataset. Valisin selle lähenemise järgmistel põhjustel:
 
 - Andmeid on vähe (~700 nädalarida toote kohta) ja need on tabelikujul, kus puumudel on tavaliselt hea valik.
+  **See eeldus ei osutunud mõõdetuna tõeks**: lihtne lineaarne mudel oli samadel tunnustel parem
+  (vt „Kas valikud peavad vastu?“).
 - Kütusehinna liikumine sarnaneb peaaegu juhusliku käiguga: hinnataset ennustav mudel kordaks sisuliselt eelmise
   nädala hinda. Nädalast muutust ennustades saab mudel arvesse võtta näiteks tootehinna muutust või uut maksumäära.
-  Katses jäi hinnataset ennustav mudel naiivsele prognoosile alla (diisli MAPE 3,37% vs 2,94%), muutust ennustav
-  mudel aga edestas seda (2,74% vs 2,94%).
+  Mõõtsin seda (16.12.2026, diisel, viimane 52-nädalane aken): hinnataset ennustav puumudel andis MAPE 3,16%, naiivne
+  prognoos 2,94% ja muutust ennustav puumudel 2,39%. Kõigi kuue akna keskmisena oli hinnataseme mudel 2,30%,
+  muutuse mudel 2,13% ja naiivne 1,93%, nii et hinnataseme mudel ei võitnud üheski aknas.
 - **Kasutan ainult muutust kirjeldavaid tunnuseid:** pumbahinna muutused viimase nelja nädala jooksul, tootehinna
   muutus sel ja eelmisel nädalal ning aktsiisi ja käibemaksu muutused. Hinnataset kirjeldavad tunnused jätsin välja,
   sest mudel õppis nende põhjal reegli „kõrge hind hakkab langema“. See ei pea eri aastatel paika: 2022. ja 2026.
@@ -172,6 +198,42 @@ vastasel juhul kasutan naiivset prognoosi. Praegu on naiivne prognoos kasutusel 
 `metrics.model`, `metrics.windowsWon` ja `metrics.windows` näitavad, milline prognoos on kasutusel;
 `metrics.mae` ja `metrics.mape` näitavad alati mudeli tulemust.
 
+### Kas valikud peavad vastu? Tundlikkus ja alternatiivid
+
+Mõõtsin (16.12.2026, test `ModelExperiments.cs`, sama tagasivaatetest nagu teenuses: 52 nädalat, kuus järjestikust
+akent, mudel näeb ainult varasemaid nädalu). Katse taastab teenuse enda numbrid täpselt (diisel 2,39% vs 2,94%,
+Euro95 1,79% vs 2,09%, kütteõli 3,83% vs 3,15%), seega võrdlen päris mudeliga.
+
+**Kõigi kuue akna keskmine MAPE (%) ja võidud naiivse vastu (kuuest):**
+
+| Mudel                              | Diisel       | Euro95       | Kütteõli |
+| ---------------------------------- | ------------ | ------------ | -------- |
+| Naiivne („hind jääb samaks“)       | 1,93         | 1,53         | 2,27     |
+| Puu 16 lehte × 150 (**kasutusel**) | 2,13 (1)     | 1,65 (1)     | 2,76 (0) |
+| Puu 4 × 50                         | 1,90 (2)     | 1,51 (2)     | 2,40 (3) |
+| Puu 8 × 100                        | 2,00 (2)     | 1,60 (1)     | 2,64 (0) |
+| Puu 32 × 300                       | 2,22 (1)     | 1,69 (1)     | 2,83 (0) |
+| Ridge (samad muutuse-tunnused)     | **1,78 (4)** | **1,49 (3)** | 2,35 (2) |
+| Puu hinnataseme sihtmärgiga        | 2,30 (0)     | 1,90 (1)     | 3,06 (0) |
+
+Mida see näitab:
+
+1. **Muutuse sihtmärk on õige valik.** Hinnataseme sihtmärgiga puu on kõigil toodetel kehvem kui muutuse puu.
+2. **Kasutusel olev puu on liiga suur.** Väiksemad puud ja ridge andsid väiksema vea; suurem (32 × 300) oli veel
+   kehvem. Mida rohkem puud, seda kehvem, mis viitab ülesobitamisele (~700 rida, peaaegu juhuslik käik). 16 × 150 seadistuse häälestamist ega põhjendust ei ole varem kuskil kirjas.
+3. **Ridge oleks diislil läbinud ka kehtiva reegli** (viimane aken võidetud ja 4 akent kuuest). Euro95 puhul võitis
+   ta 3 akent ega läbiks, kütteõli puhul 2.
+4. **Ma ei võtnud ridge'i kasutusele.** Valisin selle pärast tulemuste nägemist samadelt kuuelt aknalt, millel seda
+   hindan, ja seetõttu on selle edu kallutatud. Ausa kontrolli saab teha ainult uute andmetega: fikseerin ridge'i
+   (samad tunnused, λ = 1) ja hindan seda järgmise 13 nädala jooksul, mida ükski valik pole näinud. Reegli
+   (`MinimumWindowWins`) muutmiseks nõuab `AGENTS.md` mõõdetud tulemusi, ja see on alles pooleli.
+
+**Reegli läviväärtus (viimane aken võidetud JA vähemalt _k_ akent kuuest):** kasutusel olev puu läbiks ainult
+_k_ = 1 korral (diisel ja Euro95), kütteõli ei läbi ühegi _k_ korral. Tulemus on _k_ = 2…6 puhul sama (naiivne
+kõigil), seega ei sõltu praegune otsus täpsest _k_-st, kuid _k_ = 1 korral läheks kehvem mudel (keskmine viga 2,13%
+vs naiivne 1,93%) teenindusse. See toetab nõuet, et mudel peab võitma mitmes aknas, mitte ainult viimases.
+Nõudluse prognoosi reeglit („2 akent kolmest“, 12 kuu aken) ma samamoodi ei testinud.
+
 ### Signaal „hinnalangus tõenäoline“
 
 Tagastan API-s koodi `wait` ainult siis, kui kõik järgmised tingimused on täidetud:
@@ -182,6 +244,19 @@ Tagastan API-s koodi `wait` ainult siis, kui kõik järgmised tingimused on täi
 4. varasemaid langussignaale on backtestis vähemalt 20 ja hind on pärast neid keskmiselt langenud.
 
 Praegu on kõigi toodete puhul signaal „langust ei prognoosita“ (`rationaleCode: naive`).
+
+Läviväärtused (kolm veamarginaali, 20 varasemat signaali) on tavapärased valikud, mitte häälestatud numbrid; ma ei
+testinud, kuidas tulemus nende muutmisel muutub. Mõõtsin aga, kui hästi oleks signaal tagasivaatetestis töötanud
+(prognoositud langus suurem kui akna MAE, kõik 312 testnädalat kokku, 16.12.2026):
+
+| Toode    | Signaale | Hind langes pärast | Langemise osakaal kõigil nädalatel | Keskmine muutus järgmisel nädalal |
+| -------- | -------: | -----------------: | ---------------------------------: | --------------------------------: |
+| Diisel   |       38 |         24 (63,2%) |                              38,8% |                        −3,1 senti |
+| Euro95   |       24 |         17 (70,8%) |                              38,8% |                        −2,1 senti |
+| Kütteõli |       26 |         13 (50,0%) |                              34,6% |                        −1,5 senti |
+
+Signaalid olid langusel täpsemad kui juhus, kuid näiteid on vähe (24–38) ja marginaali arvutasin sama akna MAE-st,
+mis annab veidi tulevikku vaatava eelise. Signaali ei anta praegu seepärast, et mudel pole kasutusel.
 
 ### Ebakindlus
 
@@ -202,7 +277,8 @@ eelmise aasta sama kuuga. Võrdlusalus on „sama palju kui mullu“. Kasutan mu
 | Diisel |                      4,33% |             4,30% | võrdlusalus |
 | Euro95 |                      7,02% |             4,11% | võrdlusalus |
 
-Euro95 mudel ei võitnud üheski aknas. Mõlema toote puhul kasutan võrdlusalust, seega tähendab prognoos sisuliselt
+Euro95 mudel ei võitnud üheski aknas. Selle mudeli seadistust (4 lehte, 100 puud), tunnuseid ja akende arvu
+(kolm 12-kuulist) ma ei häälestanud ega testinud nende tundlikkust; 94 kuu andmetel oleks see ka kehvasti kindel. Mõlema toote puhul kasutan võrdlusalust, seega tähendab prognoos sisuliselt
 „sama mis mullu“ koos 80% prognoosivahemikuga. Parema mudeli loomiseks oleks vaja pikemat ajalugu või lisasignaale,
 näiteks Läti hindu või turismiandmeid.
 
@@ -217,6 +293,9 @@ Kui serveris on API-võti seadistatud, saadab rakendus küsimuse Google Gemini m
   maakonnad, prognoosid, elektri hind, andmete värskus).
 - Google'ile saadetakse **küsimus ja funktsioonide tagastatud andmed**.
 - Tagasisidet ja kommentaare ei saadeta.
+- Gemini seaded (mudel `gemini-2.5-flash`, temperatuur 0,2, vastus kuni 150 sõna) ei põhine võrdlusel teiste mudelite
+  ega seadistustega ning vastuste õigsust ei ole suuremal valimil mõõdetud. Mudeli nimi on seadistatav
+  (`Gemini:Model`). Süsteemijuhis nõuab, et arvud tuleksid funktsioonide tulemustest, mitte mudeli mälust.
 - Kui võtit pole või tekib tõrge, vastavad märksõnareeglid. Kui need küsimusele vastust ei leia, annab rakendus sellest kasutajale teada.
 
 #### Näide `/ml` vastusest (Gemini, 16.12.2026)
@@ -260,6 +339,8 @@ kui dokumentatsioon ja ülevaatus.
 
 ## 6. Mida teeksin edasi
 
+0. **Kontrolliksin ridge'i ausalt uute andmetega** (jaotis 4): fikseeriksin mudeli praegu ja hindaksin seda järgmise
+   13 nädala jooksul. Alles seejärel muudaksin kasutusel olevat mudelit või reeglit.
 1. **Lisaksin mudelisse Alexela kassaandmed ja tanklate asukohad**, et prognoosida nõudlust tanklate kaupa.
 2. **Koguksin konkurentide päevahindu** (Olerex, Circle K, Terminal). Praegu on kasutatavad hinnad nädalased ja
    riiklikud.

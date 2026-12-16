@@ -102,6 +102,12 @@ public sealed class ForecastService(
     // 2.94% (1), Euro95 1.79% vs 2.09% (1), heating oil 3.83% vs 3.15% (0), so the naive forecast is served
     // everywhere. A clamp on level features was rejected because it hides the cause, and a linear model on
     // levels has the same extrapolation problem and handles the step changes in excise and VAT worse.
+    // Re-measured on 16 Dec 2026 with tests/FuelPriceCompass.Tests/ModelExperiments.cs (mean MAPE of 6 windows,
+    // diesel / Euro95 / heating oil): naive 1.93 / 1.53 / 2.27, this tree 2.13 / 1.65 / 2.76, a tree on price
+    // levels 2.30 / 1.90 / 3.06, ridge regression on the same inputs 1.78 / 1.49 / 2.35, FastTree 4x50 1.90 / 1.51 /
+    // 2.40. So the change target is right, but 16 leaves x 150 trees is too large for ~700 rows, and ridge would pass
+    // the deployment rule for diesel. It was not adopted: it was picked after seeing these same windows, so it has
+    // to be confirmed on weeks no choice has seen (see readme-arendus.md, section 4).
     private static readonly string[] FeatureColumns =
     [
         nameof(PriceFeatures.Change1), nameof(PriceFeatures.Change2), nameof(PriceFeatures.Change3),

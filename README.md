@@ -31,7 +31,7 @@ show on `/demand`. The UI is in Estonian, English and Russian.
 - `src/FuelPriceCompass.Api` — .NET 10 minimal API, EF Core + SQLite, ML.NET FastTree.
 - `src/FuelPriceCompass.Shared` — DTOs (`Contracts.cs`), mirrored by hand in `Web/src/api/types.ts`.
 - `src/FuelPriceCompass.Web` — React 19, Vite 8, TypeScript, Mantine.
-- `tests/FuelPriceCompass.Tests` — xUnit (62 tests). Frontend: Vitest (37 tests) and a browser smoke test (`e2e`).
+- `tests/FuelPriceCompass.Tests` — xUnit (78 tests). Frontend: Vitest (41 tests) and a browser smoke test (`e2e`).
 - The database is filled from public sources, but some history cannot be downloaded again: `App_Data/` is
   gitignored and must never be deleted.
 
