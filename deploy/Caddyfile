@@ -1,20 +1,12 @@
-# Reverse proxy and access gate for the zone.ee VPS.
+# Reverse proxy for the zone.ee VPS.
 #
-# Why Caddy: TLS certificates are issued and renewed automatically, and HTTP Basic Auth is a
-# one-line directive - the homework requires the app to be reachable only by the reviewers.
+# Why Caddy: TLS certificates are issued and renewed automatically.
 #
 # Setup:
 #   1) Replace the domain with the one whose A record points at the VPS.
-#   2) Generate the password hash:  caddy hash-password --plaintext 'valitud-parool'
-#   3) Send the username/password to the reviewers separately, never via the repository.
 
 fuelpricecompass.example.ee {
 	encode zstd gzip
-
-	# Basic Auth guards both the UI and the API, because the API is proxied under the same domain.
-	basic_auth {
-		hindaja $2a$14$REPLACE_WITH_BCRYPT_HASH
-	}
 
 	header {
 		# The app must not be indexed while it is still a private evaluation build.

@@ -127,28 +127,12 @@ DRY_RUN=1 ./deploy/deploy-zone.sh   # builds, prints the remote steps, changes n
 
 | Requirement                                      | Where                                                     |
 | ------------------------------------------------ | --------------------------------------------------------- |
-| Running app and access                           | below                                                     |
+| Running app                                      | below                                                     |
 | How to run it                                    | "Run locally"                                             |
 | Write-up: problem, data, conclusions, ML quality | [readme-arendus.md](./readme-arendus.md)                  |
 | Time spent and next steps                        | [readme-arendus.md](./readme-arendus.md) sections 5 and 6 |
 
-Access is limited to the reviewers with HTTP Basic Auth in front of the whole address (UI and API). The app has
-no accounts of its own, so the protection sits in Apache (zone.ee) or in the Caddy setup in `deploy/Caddyfile`.
-For Apache, put this in the `.htaccess` of the site root and create the password file outside the web root:
-
-```apache
-AuthType Basic
-AuthName "Andmetekompass"
-AuthUserFile /path/outside/webroot/.htpasswd
-Require valid-user
-```
-
-```bash
-htpasswd -c /path/outside/webroot/.htpasswd <reviewer>   # asks for the password; never commit the file
-```
-
 | Item     | Value                                                  |
 | -------- | ------------------------------------------------------ |
-| URL      | https://fuel.siilak.com (Basic Auth)                   |
-| Username | sent to the reviewers separately, with the password    |
+| URL      | https://fuel.siilak.com                                |
 | Write-up | [readme-arendus.md](./readme-arendus.md) (in Estonian) |

@@ -19,6 +19,7 @@ import { useTranslation } from 'react-i18next';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 import PageMeta from '@/components/PageMeta';
+import ScrollToTop from '@/components/ScrollToTop';
 import { tokens } from '@/lib/theme';
 
 const navItems = [
@@ -57,6 +58,7 @@ export default function Layout() {
   return (
     <>
       <PageMeta />
+      <ScrollToTop />
       <AppShell header={{ height: tokens.size.headerHeight }} padding="md" withBorder={false}>
         <AppShell.Header
           style={{

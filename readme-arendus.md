@@ -4,7 +4,7 @@
 > Selgituskiri annab ülevaate sellest, kelle probleemi rakendus lahendab, millistel andmetel see põhineb,
 > mida andmed näitavad, kuidas masinõppe tulemusi hindasin, kui kaua töö kestis ja mida teeksin järgmisena.
 >
-> Rakenduse link ja ligipääs on kirjas [README](./README.md) jaotises „Submitting to the reviewers“.
+> Rakenduse link on kirjas [README](./README.md) jaotises „Submitting to the reviewers“.
 >
 > Arvud kajastavad seisu **14.12.2026**. Kontrollisin need üle kohaliku andmebaasi ja API vastuste põhjal
 > (`/api/decomposition`, `/api/forecast`, `/api/demand-forecast`, `/api/sales`). Andmete uuenedes arvud muutuvad.
