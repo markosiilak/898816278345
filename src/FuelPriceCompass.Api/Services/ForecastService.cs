@@ -4,6 +4,7 @@ using FuelPriceCompass.Shared;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.ML;
 using Microsoft.ML.Data;
+using Microsoft.ML.Trainers.FastTree;
 
 namespace FuelPriceCompass.Api.Services;
 
@@ -155,7 +156,7 @@ public sealed class ForecastService(
         var deployed = naiveWins ? NaiveModel : TreeModel;
         var residuals = naiveWins ? naiveResiduals : modelResiduals;
 
-        using var predictor = Train(new MLContext(seed: 1), rows);
+        using var predictor = naiveWins ? null : Train(new MLContext(seed: 1), rows);
         var points = PredictAhead(series, naiveWins ? null : predictor, horizon, residuals);
 
         var response = new ForecastResponse(
@@ -178,7 +179,7 @@ public sealed class ForecastService(
         // Diesel first: it is the page's default, so the visitor who arrives during the warm-up is the
         // one served soonest.
         var order = new[] { FuelProduct.Diesel }
-            .Concat(Enum.GetValues<FuelProduct>().Where(x => x != FuelProduct.Diesel));
+            .Concat(FuelProducts.Offered.Where(x => x != FuelProduct.Diesel));
 
         foreach (var product in order)
         {
@@ -461,13 +462,19 @@ public sealed class ForecastService(
     {
         var data = ml.Data.LoadFromEnumerable(rows);
 
+        var options = new FastTreeRegressionTrainer.Options
+        {
+            NumberOfLeaves = 16,
+            NumberOfTrees = 150,
+            LearningRate = 0.1,
+            MinimumExampleCountPerLeaf = 5,
+            // The server has dozens of cores but each fit has under a thousand rows; letting every fit
+            // fan out over all cores made one product's backtest take minutes instead of seconds.
+            NumberOfThreads = 1,
+        };
         var pipeline = ml.Transforms
             .Concatenate("Features", FeatureColumns)
-            .Append(ml.Regression.Trainers.FastTree(
-                numberOfLeaves: 16,
-                numberOfTrees: 150,
-                learningRate: 0.1,
-                minimumExampleCountPerLeaf: 5));
+            .Append(ml.Regression.Trainers.FastTree(options));
 
         return ml.Model.CreatePredictionEngine<PriceFeatures, PricePrediction>(pipeline.Fit(data));
     }

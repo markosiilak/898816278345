@@ -3,6 +3,7 @@ using FuelPriceCompass.Shared;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.ML;
 using Microsoft.ML.Data;
+using Microsoft.ML.Trainers.FastTree;
 
 namespace FuelPriceCompass.Api.Services;
 
@@ -201,11 +202,20 @@ public sealed class DemandForecastService(AppDbContext db, StampedCache cache)
     private static PredictionEngine<DemandFeatures, DemandPrediction> Train(MLContext ml, List<DemandFeatures> rows)
     {
         var data = ml.Data.LoadFromEnumerable(rows);
+        var options = new FastTreeRegressionTrainer.Options
+        {
+            NumberOfLeaves = 4,
+            NumberOfTrees = 100,
+            LearningRate = 0.1,
+            MinimumExampleCountPerLeaf = 3,
+            // Same reason as ForecastService: one fit has a few dozen rows, so fanning it out over every
+            // core of the server costs more in thread contention than it saves.
+            NumberOfThreads = 1,
+        };
         var pipeline = ml.Transforms
             .Concatenate("Features", nameof(DemandFeatures.Yoy1), nameof(DemandFeatures.Yoy2), nameof(DemandFeatures.Yoy3),
                 nameof(DemandFeatures.PriceYoy), nameof(DemandFeatures.Month))
-            .Append(ml.Regression.Trainers.FastTree(
-                numberOfLeaves: 4, numberOfTrees: 100, learningRate: 0.1, minimumExampleCountPerLeaf: 3));
+            .Append(ml.Regression.Trainers.FastTree(options));
         return ml.Model.CreatePredictionEngine<DemandFeatures, DemandPrediction>(pipeline.Fit(data));
     }
 
